@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" height="100%">
+  <rect width="640" height="320" fill="#ffffff"/>
+  
+  <text x="20" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">Server-Sent Events HTTP 스트림 프레임 구조 (UTF-8 텍스트 바이트 스트림)</text>
+  
+  <rect x="20" y="42" width="600" height="42" rx="4" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="32" y="58" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">HTTP/1.1 200 OK Response Headers</text>
+  <text x="32" y="74" font-family="sans-serif" font-size="11" fill="#1f2937">Content-Type: text/event-stream | Cache-Control: no-cache | Connection: keep-alive | X-Accel-Buffering: no</text>
+  
+  <rect x="20" y="96" width="280" height="142" rx="4" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/>
+  <rect x="20" y="96" width="280" height="24" rx="4" fill="#2563eb"/>
+  <text x="30" y="112" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff">이벤트 프레임 1 (메시지 페이로드)</text>
+  <text x="32" y="136" font-family="sans-serif" font-size="12" fill="#1f2937">id: 101</text>
+  <text x="32" y="154" font-family="sans-serif" font-size="12" fill="#1f2937">event: update</text>
+  <text x="32" y="172" font-family="sans-serif" font-size="12" fill="#1f2937">retry: 3000</text>
+  <text x="32" y="190" font-family="sans-serif" font-size="11" fill="#1f2937">data: {"choices":[{"delta":{"content":"안녕"}}]}</text>
+  <rect x="25" y="206" width="270" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,3"/>
+  <text x="32" y="221" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">\n\n (Frame Boundary: 연속된 두 개행 문자로 블록 종결)</text>
+  
+  <rect x="315" y="96" width="305" height="60" rx="4" fill="#f8fafc" stroke="#16a34a" stroke-width="1"/>
+  <text x="325" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">: ping (주석 줄 - 클라이언트 파서 무시 / 하트비트)</text>
+  <rect x="320" y="126" width="295" height="20" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,3"/>
+  <text x="325" y="140" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">\n\n (Frame Boundary: 소켓 타임아웃 방지)</text>
+  
+  <rect x="315" y="168" width="305" height="70" rx="4" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/>
+  <text x="325" y="188" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">data: [DONE] (종료 신호 센티널 sentinel)</text>
+  <rect x="320" y="206" width="295" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3,3"/>
+  <text x="325" y="221" font-family="sans-serif" font-size="11" font-weight="bold" fill="#dc2626">\n\n (Frame Boundary: 스트림 소비 종료)</text>
+  
+  <rect x="20" y="250" width="600" height="56" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="32" y="270" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">브라우저 엔진 파싱 및 이벤트 루프 큐잉:</text>
+  <text x="32" y="290" font-family="sans-serif" font-size="12" fill="#1f2937">\n\n 경계를 만날 때마다 Task Queue(매크로태스크)에 독립적인 MessageEvent를 즉시 큐잉하여 발화</text>
+</svg>
