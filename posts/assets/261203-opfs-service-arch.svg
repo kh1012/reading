@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="340" fill="#ffffff"/>
+  <text x="20" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#1f2937">OPFS 실제 서비스 적용 구조: 다중 탭 조율과 네트워크 경주</text>
+
+  <text x="20" y="54" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">1. 다중 탭 배타적 잠금 조율 (SharedWorker + SyncAccessHandle)</text>
+  <rect x="20" y="66" width="120" height="36" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Tab 1 (메인 스레드)</text>
+  <rect x="20" y="112" width="120" height="36" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="80" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Tab 2 (메인 스레드)</text>
+
+  <line x1="140" y1="84" x2="188" y2="100" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="140" y1="130" x2="188" y2="114" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="192" y="72" width="166" height="70" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="275" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">SharedWorker</text>
+  <text x="275" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">단일 SQLite 연결 유지</text>
+  <text x="275" y="130" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">동시 열기 경합 차단</text>
+
+  <line x1="358" y1="107" x2="404" y2="107" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="408" y="66" width="192" height="82" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="504" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">Dedicated Worker + OPFS</text>
+  <text x="504" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">FileSystemSyncAccessHandle</text>
+  <text x="504" y="126" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">배타적 잠금 (close 필수)</text>
+
+  <line x1="20" y1="170" x2="600" y2="170" stroke="#1f2937" stroke-opacity="0.2" stroke-width="1"/>
+
+  <text x="20" y="192" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">2. 저사양 기기 디스크 지연 대응 (로컬 캐시 vs 네트워크 경주)</text>
+  <rect x="20" y="226" width="120" height="44" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="80" y="252" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">페이지 탐색 요청</text>
+
+  <line x1="140" y1="248" x2="188" y2="226" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="140" y1="248" x2="188" y2="274" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="192" y="204" width="196" height="40" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="290" y="228" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">로컬 OPFS SQLite 캐시 조회</text>
+  <rect x="192" y="256" width="196" height="40" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="290" y="280" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">원격 API 네트워크 요청</text>
+
+  <line x1="388" y1="224" x2="434" y2="244" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="388" y1="276" x2="434" y2="254" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <rect x="438" y="220" width="162" height="56" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="519" y="244" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">먼저 도착한 응답 채택</text>
+  <text x="519" y="262" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">디스크 지연 역전 회피</text>
+
+  <text x="20" y="324" font-family="sans-serif" font-size="12" fill="#dc2626">주의: SharedWorker 조율 없이 멀티 탭에서 동시 열기 시 NoModificationAllowedError 발생</text>
+</svg>
