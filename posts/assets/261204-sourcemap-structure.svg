@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 295" width="640" height="295" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="295" fill="#ffffff"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">ECMA-426 Source Map 구조와 역매핑 흐름</text>
+
+  <rect x="20" y="46" width="175" height="190" rx="6" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="32" y="68" font-size="13" font-weight="700" fill="#dc2626">생성 코드 (app.min.js)</text>
+  <text x="32" y="92" font-size="12" fill="#1f2937">0: export function a(t,s)</text>
+  <text x="32" y="110" font-size="12" fill="#1f2937">   {return t+s}</text>
+  <rect x="30" y="124" width="155" height="32" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1"/>
+  <text x="38" y="144" font-size="12" fill="#dc2626">좌표: line 0, col 30 (t)</text>
+  <text x="32" y="182" font-size="12" fill="#1f2937">SourceMap 헤더 우선</text>
+  <text x="32" y="200" font-size="12" fill="#1f2937">또는 //# sourceMappingURL</text>
+
+  <line x1="195" y1="140" x2="219" y2="140" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="219,135 227,140 219,145" fill="#2563eb"/>
+
+  <rect x="228" y="46" width="192" height="218" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="240" y="68" font-size="13" font-weight="700" fill="#2563eb">ECMA-426 .map JSON</text>
+  <text x="240" y="92" font-size="12" fill="#1f2937">version: 3</text>
+  <text x="240" y="112" font-size="12" fill="#1f2937">sources: ["src/calc.ts"]</text>
+  <text x="240" y="132" font-size="12" fill="#1f2937">names: ["add","total","step"]</text>
+  <text x="240" y="152" font-size="12" fill="#1f2937">ignoreList: [1]</text>
+  <text x="240" y="172" font-size="12" fill="#1f2937">sourcesContent: [...]</text>
+  <rect x="238" y="184" width="172" height="68" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="246" y="204" font-size="12" font-weight="700" fill="#2563eb">mappings (Base64 VLQ)</text>
+  <text x="246" y="222" font-size="12" fill="#1f2937">gBAAgBA,...,OAAOD</text>
+  <text x="246" y="242" font-size="12" fill="#16a34a">복원: [30, 0, 1, 9, 1]</text>
+
+  <line x1="420" y1="140" x2="444" y2="140" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="444,135 452,140 444,145" fill="#16a34a"/>
+
+  <rect x="453" y="46" width="167" height="190" rx="6" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="465" y="68" font-size="13" font-weight="700" fill="#16a34a">원본 (src/calc.ts)</text>
+  <text x="465" y="92" font-size="12" fill="#1f2937">0: export function add(</text>
+  <text x="465" y="110" font-size="12" fill="#1f2937">1:   return total + step;</text>
+  <rect x="463" y="124" width="147" height="48" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="471" y="144" font-size="12" fill="#16a34a">line 1, col 9 (total)</text>
+  <text x="471" y="162" font-size="12" fill="#16a34a">names[1] = total</text>
+  <text x="465" y="198" font-size="12" fill="#1f2937">sourcesContent로 복원</text>
+
+  <text x="20" y="284" font-size="12" fill="#1f2937">모든 줄 · 열 · 배열 인덱스는 0부터 시작(zero-based)하며 mappings는 상대 오프셋을 사용한다.</text>
+</svg>

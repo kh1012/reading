@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" width="640" height="265" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="265" fill="#ffffff"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#1f2937">mappings 세그먼트와 Base64 VLQ 6비트 구조</text>
+
+  <rect x="20" y="42" width="190" height="58" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="32" y="64" font-size="12" font-weight="700" fill="#2563eb">줄 구분: 세미콜론 (;)</text>
+  <text x="32" y="84" font-size="12" fill="#1f2937">생성 코드의 각 줄에 대응</text>
+
+  <rect x="224" y="42" width="190" height="58" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="236" y="64" font-size="12" font-weight="700" fill="#2563eb">세그먼트 구분: 쉼표 (,)</text>
+  <text x="236" y="84" font-size="12" fill="#1f2937">한 줄 내 매핑 단위 분리</text>
+
+  <rect x="428" y="42" width="192" height="58" rx="6" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="440" y="64" font-size="12" font-weight="700" fill="#16a34a">필드 수: 1 · 4 · 5개 정수</text>
+  <text x="440" y="84" font-size="12" fill="#1f2937">[genCol, src, line, col, name]</text>
+
+  <text x="20" y="130" font-size="13" font-weight="700" fill="#1f2937">Base64 VLQ 6비트 배치 (예: 정수 16 -&gt; gB)</text>
+
+  <text x="20" y="154" font-size="12" fill="#1f2937">첫 6비트 문자 g (값 32)</text>
+  <rect x="20" y="164" width="42" height="32" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="37" y="185" font-size="13" font-weight="700" fill="#dc2626">1</text>
+  <rect x="64" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="81" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="108" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="125" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="152" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="169" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="196" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="213" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="240" y="164" width="42" height="32" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="257" y="185" font-size="13" font-weight="700" fill="#16a34a">0</text>
+  <text x="20" y="216" font-size="12" fill="#dc2626">연속 0x20</text>
+  <text x="115" y="216" font-size="12" fill="#2563eb">값 4비트 (0000)</text>
+  <text x="234" y="216" font-size="12" fill="#16a34a">부호 0x01</text>
+
+  <text x="330" y="154" font-size="12" fill="#1f2937">둘째 6비트 문자 B (값 1)</text>
+  <rect x="330" y="164" width="42" height="32" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="347" y="185" font-size="13" font-weight="700" fill="#dc2626">0</text>
+  <rect x="374" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="391" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="418" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="435" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="462" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="479" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="506" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="523" y="185" font-size="13" fill="#2563eb">0</text>
+  <rect x="550" y="164" width="42" height="32" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="567" y="185" font-size="13" font-weight="700" fill="#2563eb">1</text>
+  <text x="330" y="216" font-size="12" fill="#dc2626">종료 (0)</text>
+  <text x="426" y="216" font-size="12" fill="#2563eb">상위 값 5비트 (00001)</text>
+
+  <text x="20" y="250" font-size="12" fill="#1f2937">조합 결과: (1 &lt;&lt; 5) | 0 = 32 -&gt; 부호 비트 0(양수), 32 &gt;&gt;&gt; 1 = 16</text>
+</svg>
