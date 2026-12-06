@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="310" fill="#ffffff"/>
+  <text x="24" y="28" font-size="14" font-weight="bold" fill="#1f2937">작업 분할 방식별 메인 스레드 차단 및 양보 지연 비교</text>
+  <text x="24" y="48" font-size="12" fill="#1f2937">단일 50ms 초과 태스크 vs 50회 분할 양보 시 구조 및 지연 차이 [6][13][17]</text>
+
+  <text x="24" y="90" font-size="13" font-weight="bold" fill="#dc2626">단일 long task</text>
+  <text x="24" y="106" font-size="12" fill="#1f2937">분할 없음 (&gt;50ms)</text>
+  <rect x="190" y="76" width="320" height="34" rx="4" fill="#dc2626"/>
+  <text x="350" y="97" text-anchor="middle" font-size="12" fill="#ffffff">연속 실행: 입력 처리·렌더링 차단 (INP 악화)</text>
+
+  <text x="24" y="150" font-size="13" font-weight="bold" fill="#1f2937">setTimeout(..., 0)</text>
+  <text x="24" y="166" font-size="12" fill="#1f2937">50회 중첩 분할</text>
+  <rect x="190" y="136" width="52" height="34" rx="4" fill="#1f2937"/>
+  <text x="216" y="157" text-anchor="middle" font-size="12" fill="#ffffff">청크 1</text>
+  <rect x="244" y="136" width="38" height="34" rx="4" fill="#ffffff" stroke="#dc2626"/>
+  <text x="263" y="157" text-anchor="middle" font-size="12" fill="#dc2626">+4ms</text>
+  <rect x="284" y="136" width="52" height="34" rx="4" fill="#1f2937"/>
+  <text x="310" y="157" text-anchor="middle" font-size="12" fill="#ffffff">청크 2</text>
+  <text x="346" y="157" text-anchor="middle" font-size="12" fill="#1f2937">...</text>
+  <rect x="358" y="136" width="258" height="34" rx="4" fill="#ffffff" stroke="#dc2626"/>
+  <text x="487" y="157" text-anchor="middle" font-size="12" fill="#dc2626">4ms 클램핑 x 50 ≈ +200ms + 큐 후순위</text>
+
+  <text x="24" y="210" font-size="13" font-weight="bold" fill="#2563eb">MessageChannel</text>
+  <text x="24" y="226" font-size="12" fill="#1f2937">폴백 매크로태스크</text>
+  <rect x="190" y="196" width="54" height="34" rx="4" fill="#2563eb"/>
+  <text x="217" y="217" text-anchor="middle" font-size="12" fill="#ffffff">청크 1</text>
+  <rect x="250" y="196" width="54" height="34" rx="4" fill="#2563eb"/>
+  <text x="277" y="217" text-anchor="middle" font-size="12" fill="#ffffff">청크 2</text>
+  <rect x="312" y="196" width="304" height="34" rx="4" fill="#ffffff" stroke="#2563eb"/>
+  <text x="464" y="217" text-anchor="middle" font-size="12" fill="#2563eb">4ms 클램핑 없음 (μs 단위), 우선순위 상속 없음</text>
+
+  <text x="24" y="270" font-size="13" font-weight="bold" fill="#16a34a">scheduler.yield()</text>
+  <text x="24" y="286" font-size="12" fill="#1f2937">배치 기준 양보</text>
+  <rect x="190" y="256" width="70" height="34" rx="4" fill="#16a34a"/>
+  <text x="225" y="277" text-anchor="middle" font-size="12" fill="#ffffff">청크 (&lt;50ms)</text>
+  <rect x="264" y="256" width="34" height="34" rx="4" fill="#ffffff" stroke="#16a34a"/>
+  <text x="281" y="277" text-anchor="middle" font-size="12" fill="#16a34a">입력</text>
+  <rect x="302" y="256" width="314" height="34" rx="4" fill="#16a34a"/>
+  <text x="459" y="277" text-anchor="middle" font-size="12" fill="#ffffff">continuation: 우선순위·Signal 상속 우선 재개</text>
+</svg>
