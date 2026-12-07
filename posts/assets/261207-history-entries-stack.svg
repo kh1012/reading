@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260">
+  <rect x="0" y="0" width="640" height="260" fill="#ffffff"/>
+  <text x="16" y="26" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">navigation.entries() 동일 출처 세션 히스토리 모델</text>
+
+  <rect x="16" y="42" width="414" height="200" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="28" y="64" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">동일 출처(Same-Origin) 연속 구간 — entries() 노출</text>
+
+  <rect x="28" y="80" width="120" height="100" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="88" y="102" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">index: 0</text>
+  <text x="38" y="124" font-family="sans-serif" font-size="12" fill="#1f2937">url: /</text>
+  <text x="38" y="144" font-family="sans-serif" font-size="12" fill="#1f2937">key: k1 (불변)</text>
+  <text x="38" y="164" font-family="sans-serif" font-size="12" fill="#1f2937">id: i1</text>
+
+  <rect x="163" y="80" width="120" height="100" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="223" y="102" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">index: 1 (현재)</text>
+  <text x="173" y="124" font-family="sans-serif" font-size="12" fill="#1f2937">url: /books/1</text>
+  <text x="173" y="144" font-family="sans-serif" font-size="12" fill="#1f2937">key: k2 (불변)</text>
+  <text x="173" y="164" font-family="sans-serif" font-size="12" fill="#1f2937">id: i2</text>
+
+  <rect x="298" y="80" width="120" height="100" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="358" y="102" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">index: 2</text>
+  <text x="308" y="124" font-family="sans-serif" font-size="12" fill="#1f2937">url: /books/2</text>
+  <text x="308" y="144" font-family="sans-serif" font-size="12" fill="#1f2937">key: k3 (불변)</text>
+  <text x="308" y="164" font-family="sans-serif" font-size="12" fill="#1f2937">id: i3</text>
+
+  <text x="28" y="206" font-family="sans-serif" font-size="12" fill="#16a34a">← canGoBack: true</text>
+  <text x="28" y="226" font-family="sans-serif" font-size="12" fill="#16a34a">traverseTo(k1) 직접 이동</text>
+  <text x="286" y="206" font-family="sans-serif" font-size="12" fill="#16a34a">canGoForward: true →</text>
+  <text x="260" y="226" font-family="sans-serif" font-size="12" fill="#1f2937">currentEntry 기준 상대 탐색</text>
+
+  <rect x="444" y="42" width="180" height="200" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <text x="534" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">보안·격리 경계 (차단)</text>
+  <line x1="458" y1="76" x2="610" y2="76" stroke="#dc2626" stroke-width="1"/>
+  <text x="458" y="98" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">교차 출처 (Cross-Origin)</text>
+  <text x="458" y="118" font-family="sans-serif" font-size="12" fill="#1f2937">· entries() 목록에서 제외</text>
+  <text x="458" y="136" font-family="sans-serif" font-size="12" fill="#1f2937">· canIntercept: false</text>
+  <line x1="458" y1="154" x2="610" y2="154" stroke="#dc2626" stroke-width="1"/>
+  <text x="458" y="176" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">&lt;iframe&gt; 내부 히스토리</text>
+  <text x="458" y="196" font-family="sans-serif" font-size="12" fill="#1f2937">· 상위 window.navigation으로</text>
+  <text x="458" y="214" font-family="sans-serif" font-size="12" fill="#1f2937">  이벤트 미전파 및 분리</text>
+</svg>
