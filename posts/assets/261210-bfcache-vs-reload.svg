@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" width="620" height="270">
+  <rect x="0" y="0" width="620" height="270" fill="#ffffff"/>
+  <text x="310" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">일반 재로드(HTTP 캐시 포함)와 bfcache 복원 비교</text>
+
+  <text x="20" y="52" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">일반 재로드 (뒤로 가기 미적중)</text>
+  <rect x="20" y="64" width="125" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="82" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">네트워크 / 304</text>
+  <text x="82" y="105" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">HTML 재수신</text>
+
+  <line x1="145" y1="91" x2="162" y2="91" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="157,87 163,91 157,95" fill="#dc2626"/>
+
+  <rect x="163" y="64" width="125" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="225" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">DOM · CSSOM</text>
+  <text x="225" y="105" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">처음부터 파싱</text>
+
+  <line x1="288" y1="91" x2="305" y2="91" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="300,87 306,91 300,95" fill="#dc2626"/>
+
+  <rect x="306" y="64" width="125" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="368" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">JS 재실행</text>
+  <text x="368" y="105" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">힙 상태 초기화</text>
+
+  <line x1="431" y1="91" x2="448" y2="91" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="443,87 449,91 443,95" fill="#dc2626"/>
+
+  <rect x="449" y="64" width="151" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="524" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">레이아웃 · 페인트</text>
+  <text x="524" y="105" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">입력 · 스크롤 유실</text>
+
+  <line x1="20" y1="140" x2="600" y2="140" stroke="#1f2937" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <text x="20" y="168" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">bfcache 복원 (메모리 스냅샷 재개)</text>
+  <rect x="20" y="180" width="185" height="64" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="112" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">메모리 스냅샷 보관</text>
+  <text x="112" y="226" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">DOM · JS 힙 · 타이머 동결</text>
+
+  <line x1="205" y1="212" x2="265" y2="212" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="260,208 266,212 260,216" fill="#16a34a"/>
+  <text x="235" y="202" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">back()</text>
+
+  <rect x="266" y="180" width="170" height="64" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="351" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">동결 해제 (resume)</text>
+  <text x="351" y="226" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">pageshow persisted=true</text>
+
+  <line x1="436" y1="212" x2="462" y2="212" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="457,208 463,212 457,216" fill="#16a34a"/>
+
+  <rect x="463" y="180" width="137" height="64" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="531" y="206" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">즉시 화면 복원</text>
+  <text x="531" y="226" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">상태 · 스크롤 유지</text>
+</svg>

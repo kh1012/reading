@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 264" width="620" height="264">
+  <rect x="0" y="0" width="620" height="264" fill="#ffffff"/>
+  <text x="310" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">bfcache 상태 전이와 전방 · 후방 내비게이션 역할</text>
+
+  <rect x="20" y="50" width="116" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="78" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">활성 문서</text>
+  <text x="78" y="94" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">DOM · JS 실행</text>
+
+  <line x1="136" y1="79" x2="233" y2="79" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="228,75 234,79 228,83" fill="#2563eb"/>
+  <text x="185" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">pagehide</text>
+  <text x="185" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">persisted=true</text>
+
+  <rect x="234" y="50" width="152" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="310" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">bfcache 동결</text>
+  <text x="310" y="94" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">freeze · 태스크 정지</text>
+
+  <line x1="386" y1="79" x2="477" y2="79" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="472,75 478,79 472,83" fill="#16a34a"/>
+  <text x="432" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">resume</text>
+  <text x="432" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">pageshow</text>
+
+  <rect x="478" y="50" width="122" height="58" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="539" y="74" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">즉시 복원 완료</text>
+  <text x="539" y="94" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">persisted=true</text>
+
+  <line x1="78" y1="108" x2="78" y2="144" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="74,139 78,145 82,139" fill="#dc2626"/>
+  <text x="88" y="132" font-family="sans-serif" font-size="12" fill="#dc2626">차단 조건 발생 (persisted=false)</text>
+
+  <rect x="20" y="146" width="580" height="48" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="310" y="166" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">bfcache 탈락 (notRestoredReasons 기록)</text>
+  <text x="310" y="184" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">unload 리스너 · 미완료 IndexedDB · 활성 Web Locks · 열린 BroadcastChannel/WebSocket</text>
+
+  <rect x="20" y="210" width="282" height="38" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="161" y="233" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">전방 이동: prerender (activationStart)</text>
+
+  <rect x="318" y="210" width="282" height="38" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="459" y="233" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">후방 · 이력 이동: bfcache (pageshow)</text>
+</svg>
