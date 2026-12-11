@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+  <text x="320" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">기존 브라우저 자동화 및 백엔드 MCP vs WebMCP 구조</text>
+
+  <text x="24" y="54" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">기존 방식: 외부 액추에이션 및 별도 백엔드 MCP</text>
+  <rect x="20" y="66" width="144" height="78" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="92" y="94" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">AI 에이전트</text>
+  <text x="92" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">DOM 파싱 · 픽셀 추측</text>
+  <text x="92" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">높은 토큰 · 지연 증가</text>
+
+  <line x1="164" y1="105" x2="222" y2="105" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="228,105 220,100 220,110" fill="#dc2626"/>
+  <text x="196" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">좌표 클릭</text>
+
+  <rect x="228" y="66" width="172" height="78" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="314" y="94" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">웹페이지 화면</text>
+  <text x="314" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">원시 HTML · 스크린샷</text>
+  <text x="314" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">레이아웃 변경 시 실패</text>
+
+  <line x1="400" y1="105" x2="458" y2="105" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="464,105 456,100 456,110" fill="#dc2626"/>
+  <text x="432" y="96" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">재동기화</text>
+
+  <rect x="464" y="66" width="156" height="78" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="542" y="94" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">별도 백엔드 MCP</text>
+  <text x="542" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">JSON-RPC 2.0 통신</text>
+  <text x="542" y="132" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">탭 세션 · 쿠키 단절</text>
+
+  <line x1="20" y1="168" x2="620" y2="168" stroke="#1f2937" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <rect x="20" y="186" width="600" height="136" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="34" y="208" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">WebMCP: 브라우저 활성 탭 내부 실행 (로그인 세션 · 클라이언트 상태 상속)</text>
+
+  <rect x="34" y="224" width="166" height="80" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="117" y="250" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">브라우저 내 에이전트</text>
+  <text x="117" y="270" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">도구 · inputSchema 조회</text>
+  <text x="117" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">구조화 인자 생성</text>
+
+  <line x1="200" y1="264" x2="246" y2="264" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="252,264 244,259 244,269" fill="#2563eb"/>
+  <text x="226" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">호출</text>
+
+  <rect x="252" y="224" width="186" height="80" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="345" y="250" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">document.modelContext</text>
+  <text x="345" y="270" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">registerTool 콜백 실행</text>
+  <text x="345" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">선언형 &lt;form&gt; 도구 포함</text>
+
+  <line x1="438" y1="264" x2="484" y2="264" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="490,264 482,259 482,269" fill="#16a34a"/>
+  <text x="464" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">중재</text>
+
+  <rect x="490" y="224" width="114" height="80" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="547" y="250" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">사용자 승인</text>
+  <text x="547" y="270" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">requestUser</text>
+  <text x="547" y="288" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Interaction</text>
+</svg>
