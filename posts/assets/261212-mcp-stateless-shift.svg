@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 302" width="620" height="302">
+  <rect x="0" y="0" width="620" height="302" fill="#ffffff"/>
+  <text x="310" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">MCP 원격 전송 계층 구조 변화 (2024 → 2026-07-28)</text>
+
+  <rect x="20" y="38" width="580" height="72" rx="6" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="34" y="59" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">2024-11-05 HTTP+SSE (이중 엔드포인트 · 폐기)</text>
+  <text x="34" y="79" font-family="sans-serif" font-size="12" fill="#1f2937">GET /sse (서버→클라이언트) + POST /sse/messages (클라이언트→서버)</text>
+  <text x="34" y="98" font-family="sans-serif" font-size="12" fill="#dc2626">한계: 장수명 TCP · 스티키 세션 강제로 서버리스 수평 확장 불가</text>
+
+  <line x1="310" y1="110" x2="310" y2="120" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="305,119 315,119 310,126" fill="#1f2937"/>
+
+  <rect x="20" y="126" width="580" height="72" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="34" y="147" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">2025-03~11 Streamable HTTP (단일 엔드포인트 · 세션 유지)</text>
+  <text x="34" y="167" font-family="sans-serif" font-size="12" fill="#1f2937">initialize + Mcp-Session-Id 헤더 + 선택적 GET SSE + Last-Event-ID</text>
+  <text x="34" y="186" font-family="sans-serif" font-size="12" fill="#1f2937">단일 URL 및 RFC 9728/8707 OAuth 통합, 프로토콜 세션 상태는 잔존</text>
+
+  <line x1="310" y1="198" x2="310" y2="208" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="305,207 315,207 310,214" fill="#1f2937"/>
+
+  <rect x="20" y="214" width="580" height="74" rx="6" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="34" y="235" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">2026-07-28 무상태 코어 (SEP-2567 · SEP-2575)</text>
+  <text x="34" y="255" font-family="sans-serif" font-size="12" fill="#1f2937">server/discover · params._meta · Mcp-Method / Mcp-Name 헤더 미러링</text>
+  <text x="34" y="274" font-family="sans-serif" font-size="12" fill="#1f2937">subscriptions/listen(POST) · requestState(HMAC-SHA256) 무상태 왕복</text>
+</svg>
