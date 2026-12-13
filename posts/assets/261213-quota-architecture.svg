@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <rect x="0" y="0" width="640" height="300" fill="#ffffff" />
+  <text x="24" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">최상위 문서 deferred fetch 할당량 구조 (총 640 KiB)</text>
+
+  <rect x="24" y="46" width="592" height="208" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" />
+
+  <rect x="40" y="64" width="276" height="172" rx="5" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5" />
+  <text x="56" y="90" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">최상위 출처 풀: 512 KiB</text>
+
+  <rect x="56" y="106" width="244" height="72" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="68" y="132" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">단일 보고 출처당 동시 최대: 64 KiB</text>
+  <text x="68" y="156" font-family="sans-serif" font-size="12" fill="#1f2937">복수 엔드포인트가 512 KiB 풀 공유</text>
+
+  <text x="56" y="206" font-family="sans-serif" font-size="12" fill="#1f2937">문서 종료 또는 전송 완료 시 할당량 반환</text>
+
+  <rect x="332" y="64" width="268" height="172" rx="5" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5" />
+  <text x="348" y="90" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">교차 출처 서브프레임 풀: 128 KiB</text>
+
+  <rect x="348" y="106" width="236" height="72" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2" />
+  <text x="360" y="132" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">서브프레임당 기본: 8 KiB (최대 16개)</text>
+  <text x="360" y="156" font-family="sans-serif" font-size="12" fill="#2563eb">deferred-fetch 위임 시: 64 KiB</text>
+
+  <text x="348" y="206" font-family="sans-serif" font-size="12" fill="#1f2937">deferred-fetch-minimal로 최소 풀 제한</text>
+
+  <text x="24" y="280" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">할당량 초과 또는 Permissions-Policy 차단 시 QuotaExceededError 발생</text>
+</svg>

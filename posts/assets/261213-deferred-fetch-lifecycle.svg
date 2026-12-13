@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <rect x="0" y="0" width="640" height="320" fill="#ffffff" />
+  <text x="20" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">fetchLater() 지연 요청 상태 전이와 발송 조건</text>
+
+  <rect x="20" y="52" width="166" height="88" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5" />
+  <text x="32" y="76" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">Window.fetchLater()</text>
+  <text x="32" y="98" font-family="sans-serif" font-size="12" fill="#1f2937">동기 반환: FetchLaterResult</text>
+  <text x="32" y="120" font-family="sans-serif" font-size="12" fill="#1f2937">activated === false</text>
+
+  <rect x="20" y="192" width="166" height="88" rx="6" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.5" />
+  <text x="32" y="216" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">AbortController</text>
+  <text x="32" y="238" font-family="sans-serif" font-size="12" fill="#1f2937">controller.abort()</text>
+  <text x="32" y="260" font-family="sans-serif" font-size="12" fill="#1f2937">대기 요청 취소 후 교체</text>
+
+  <rect x="226" y="114" width="160" height="96" rx="6" fill="#1f2937" fill-opacity="0.05" stroke="#1f2937" stroke-width="1.5" />
+  <text x="242" y="142" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">브라우저 대기열</text>
+  <text x="242" y="166" font-family="sans-serif" font-size="12" fill="#1f2937">PENDING 레코드 보관</text>
+  <text x="242" y="188" font-family="sans-serif" font-size="12" fill="#1f2937">문서 파괴 후에도 유지</text>
+
+  <line x1="186" y1="96" x2="224" y2="140" stroke="#2563eb" stroke-width="1.5" />
+  <polygon points="226,142 217,139 221,132" fill="#2563eb" />
+  <text x="192" y="106" font-family="sans-serif" font-size="12" fill="#2563eb">등록</text>
+
+  <line x1="186" y1="236" x2="224" y2="188" stroke="#dc2626" stroke-width="1.5" />
+  <polygon points="226,186 221,196 217,189" fill="#dc2626" />
+  <text x="192" y="232" font-family="sans-serif" font-size="12" fill="#dc2626">취소</text>
+
+  <line x1="386" y1="162" x2="412" y2="162" stroke="#16a34a" stroke-width="1.5" />
+  <line x1="412" y1="73" x2="412" y2="239" stroke="#16a34a" stroke-width="1.5" />
+
+  <line x1="412" y1="73" x2="430" y2="73" stroke="#16a34a" stroke-width="1.5" />
+  <polygon points="432,73 424,69 424,77" fill="#16a34a" />
+  <line x1="412" y1="128" x2="430" y2="128" stroke="#16a34a" stroke-width="1.5" />
+  <polygon points="432,128 424,124 424,132" fill="#16a34a" />
+  <line x1="412" y1="183" x2="430" y2="183" stroke="#16a34a" stroke-width="1.5" />
+  <polygon points="432,183 424,179 424,187" fill="#16a34a" />
+  <line x1="412" y1="239" x2="430" y2="239" stroke="#16a34a" stroke-width="1.5" />
+  <polygon points="432,239 424,235 424,243" fill="#16a34a" />
+
+  <text x="434" y="38" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">최초 도래 조건에서 발송 (activated: true)</text>
+
+  <rect x="434" y="52" width="186" height="42" rx="5" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5" />
+  <text x="446" y="77" font-family="sans-serif" font-size="12" fill="#1f2937">1. 문서 파괴 (unload)</text>
+
+  <rect x="434" y="107" width="186" height="42" rx="5" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5" />
+  <text x="446" y="132" font-family="sans-serif" font-size="12" fill="#1f2937">2. bfcache 진입 (즉시 발송)</text>
+
+  <rect x="434" y="162" width="186" height="42" rx="5" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5" />
+  <text x="446" y="187" font-family="sans-serif" font-size="12" fill="#1f2937">3. activateAfter 만료 (ms)</text>
+
+  <rect x="434" y="218" width="186" height="42" rx="5" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5" />
+  <text x="446" y="243" font-family="sans-serif" font-size="12" fill="#1f2937">4. 브라우저 전송 시점 판단</text>
+</svg>
