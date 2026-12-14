@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="290" fill="#ffffff" />
+  <text x="20" y="30" font-size="14" font-weight="bold" fill="#1f2937">interactionId 기반 이벤트 묶기와 INP 판정 흐름</text>
+
+  <rect x="20" y="50" width="258" height="118" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="34" y="72" font-size="13" font-weight="bold" fill="#2563eb">이산 상호작용 (interactionId = 42)</text>
+  <text x="34" y="98" font-size="12" fill="#1f2937">pointerdown · duration 48ms</text>
+  <text x="34" y="122" font-size="12" font-weight="bold" fill="#dc2626">pointerup · duration 120ms (최대)</text>
+  <text x="34" y="146" font-size="12" fill="#1f2937">click · duration 104ms</text>
+
+  <rect x="20" y="184" width="258" height="84" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4 3" />
+  <text x="34" y="206" font-size="13" font-weight="bold" fill="#1f2937">비이산 입력 (interactionId = 0)</text>
+  <text x="34" y="228" font-size="12" fill="#1f2937">scroll · mousemove · hover · zoom</text>
+  <text x="34" y="250" font-size="12" fill="#dc2626">INP 제외 (eventCounts만 집계)</text>
+
+  <line x1="278" y1="109" x2="308" y2="109" stroke="#2563eb" stroke-width="2" />
+  <polygon points="304,104 312,109 304,114" fill="#2563eb" />
+
+  <rect x="312" y="50" width="308" height="118" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+  <text x="326" y="72" font-size="13" font-weight="bold" fill="#16a34a">PerformanceObserver 버퍼</text>
+  <text x="326" y="98" font-size="12" fill="#1f2937">동일 interactionId 대표값: 120ms</text>
+  <text x="326" y="122" font-size="12" fill="#1f2937">durationThreshold: 기본 104ms (최소 16ms)</text>
+  <text x="326" y="146" font-size="12" fill="#1f2937">과거 버퍼 상한 150개 → entries 전달</text>
+
+  <line x1="466" y1="168" x2="466" y2="180" stroke="#16a34a" stroke-width="2" />
+  <polygon points="461,176 466,184 471,176" fill="#16a34a" />
+
+  <rect x="312" y="184" width="308" height="84" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+  <text x="326" y="206" font-size="13" font-weight="bold" fill="#2563eb">페이지 INP 판정 (interactionCount)</text>
+  <text x="326" y="228" font-size="12" fill="#1f2937">50회 미만 최악값 / 50회 이상 p98</text>
+  <text x="326" y="250" font-size="12" fill="#16a34a">CrUX p75: 200ms 이하 Good / 500ms 초과 Poor</text>
+</svg>
