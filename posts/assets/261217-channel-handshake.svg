@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">MessageChannel 생성, 포트 이전(Transfer), 1:1 직결 구조</text>
+
+  <rect x="20" y="44" width="248" height="236" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="144" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">Main Thread (Context A)</text>
+
+  <rect x="34" y="80" width="220" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="144" y="101" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">new MessageChannel() 호출</text>
+
+  <rect x="34" y="128" width="220" height="50" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="144" y="149" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">port1 (entangled)</text>
+  <text x="144" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">onmessage 할당으로 큐 활성화</text>
+
+  <rect x="34" y="192" width="220" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="144" y="213" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">port2 (detached)</text>
+  <text x="144" y="232" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">이전 후 송신 측 접근 불가</text>
+
+  <text x="144" y="266" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">전역 window 리스너와 분리</text>
+
+  <rect x="372" y="44" width="248" height="236" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="496" y="66" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">Worker / iframe (Context B)</text>
+
+  <rect x="386" y="80" width="220" height="34" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="496" y="101" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">event.ports[0] 로 port2 수신</text>
+
+  <rect x="386" y="128" width="220" height="50" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="496" y="149" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">port2 (entangled)</text>
+  <text x="496" y="168" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">start() 또는 onmessage 로 수신</text>
+
+  <rect x="386" y="192" width="220" height="50" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="496" y="213" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">종료 시 port.close() 호출</text>
+  <text x="496" y="232" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">양쪽 [[Detached]] 설정 및 해제</text>
+
+  <text x="496" y="266" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">port1과 1:1 양방향 통신</text>
+
+  <line x1="268" y1="97" x2="364" y2="97" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="364,92 372,97 364,102" fill="#2563eb"/>
+  <text x="320" y="88" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">transfer</text>
+  <text x="320" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">[port2]</text>
+
+  <line x1="276" y1="153" x2="364" y2="153" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="276,148 268,153 276,158" fill="#16a34a"/>
+  <polygon points="364,148 372,153 364,158" fill="#16a34a"/>
+  <text x="320" y="144" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">1:1 양방향</text>
+  <text x="320" y="170" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">postMessage</text>
+</svg>

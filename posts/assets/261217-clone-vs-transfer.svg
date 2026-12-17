@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <rect x="0" y="0" width="640" height="280" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">Structured Clone 깊은 복사 vs Transferable 소유권 이전</text>
+
+  <rect x="20" y="42" width="600" height="106" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="34" y="62" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">1. Structured Clone (기본 postMessage)</text>
+
+  <rect x="34" y="74" width="136" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="102" y="98" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">ArrayBuffer (32 MB)</text>
+  <text x="102" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">송신 측 원본 유지</text>
+
+  <line x1="174" y1="103" x2="304" y2="103" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="304,98 312,103 304,108" fill="#2563eb"/>
+  <text x="242" y="92" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">전체 메모리 복사</text>
+  <text x="242" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">수십~수백 ms (Long Task)</text>
+
+  <rect x="316" y="74" width="136" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="384" y="98" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">복제본 (32 MB)</text>
+  <text x="384" y="118" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">별도 메모리 할당</text>
+
+  <rect x="462" y="68" width="146" height="68" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="535" y="86" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">RAIL 권장 한도</text>
+  <text x="535" y="106" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">16ms: 10 KiB 이하</text>
+  <text x="535" y="124" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">100ms: 100 KiB 이하</text>
+
+  <rect x="20" y="160" width="600" height="106" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="34" y="180" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">2. Transferable (postMessage(msg, [buffer]))</text>
+
+  <rect x="34" y="192" width="136" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="102" y="216" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">ArrayBuffer (detached)</text>
+  <text x="102" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">송신 측 접근 불가</text>
+
+  <line x1="174" y1="221" x2="304" y2="221" stroke="#16a34a" stroke-width="2"/>
+  <polygon points="304,216 312,221 304,226" fill="#16a34a"/>
+  <text x="242" y="210" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">소유권 포인터 이전</text>
+  <text x="242" y="240" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">1 ms 미만 (제로카피)</text>
+
+  <rect x="316" y="192" width="136" height="58" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="384" y="216" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">ArrayBuffer (32 MB)</text>
+  <text x="384" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">원본 메모리 직접 소유</text>
+
+  <rect x="462" y="186" width="146" height="68" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="535" y="204" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">주요 Transferable</text>
+  <text x="535" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">ArrayBuffer · Port</text>
+  <text x="535" y="242" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">ImageBitmap · Canvas</text>
+</svg>
