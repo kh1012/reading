@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310">
+  <rect x="0" y="0" width="640" height="310" fill="#ffffff"/>
+  <text x="24" y="30" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">WHATWG Web Streams vs WinterTC55/iter-streams 처리 구조 비교</text>
+
+  <rect x="24" y="48" width="592" height="112" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="38" y="70" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">WHATWG Web Streams (청크당 오버헤드 발생)</text>
+
+  <rect x="36" y="84" width="144" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="108" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">소형 청크 생성</text>
+  <text x="108" y="127" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">1KB 단위 enqueue</text>
+
+  <line x1="180" y1="113" x2="202" y2="113" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="202,109 208,113 202,117" fill="#dc2626"/>
+
+  <rect x="208" y="84" width="212" height="58" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="314" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">청크마다 Promise · 락 생성</text>
+  <text x="314" y="127" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">마이크로태스크 · GC 부담</text>
+
+  <line x1="420" y1="113" x2="442" y2="113" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="442,109 448,113 442,117" fill="#dc2626"/>
+
+  <rect x="448" y="84" width="156" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="526" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">권고형 backpressure</text>
+  <text x="526" y="127" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">desiredSize 확인</text>
+
+  <rect x="24" y="176" width="592" height="112" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="38" y="198" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">WinterTC55/iter-streams 제안 (배치 · 지연 pull)</text>
+
+  <rect x="36" y="212" width="144" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="108" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">배칭 이터러블</text>
+  <text x="108" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">Uint8Array[] 묶음</text>
+
+  <line x1="180" y1="241" x2="202" y2="241" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="202,237 208,241 202,245" fill="#2563eb"/>
+
+  <rect x="208" y="212" width="212" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="314" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">지연 pull-through 변환</text>
+  <text x="314" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">중간 큐 · 락 의식 제거</text>
+
+  <line x1="420" y1="241" x2="442" y2="241" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="442,237 448,241 442,245" fill="#16a34a"/>
+
+  <rect x="448" y="212" width="156" height="58" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="526" y="236" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">명시적 백프레셔 정책</text>
+  <text x="526" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">벤치마크 2~120배 빠름</text>
+</svg>
