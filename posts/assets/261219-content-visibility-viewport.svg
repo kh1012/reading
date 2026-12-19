@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340">
+  <rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+  <text x="320" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1f2937">content-visibility: auto 뷰포트 기준 렌더링 생략 구조</text>
+
+  <rect x="40" y="52" width="284" height="64" rx="6" fill="#1f2937" fill-opacity="0.05" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="54" y="76" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">화면 위 이탈 블록 (skipped: true)</text>
+  <text x="54" y="98" font-family="sans-serif" font-size="12" fill="#2563eb">높이 유지: last remembered size</text>
+
+  <rect x="24" y="128" width="316" height="110" rx="8" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="2"/>
+  <text x="40" y="148" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">Viewport + UA 근접 마진 (relevant)</text>
+  <rect x="40" y="158" width="284" height="66" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="54" y="182" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">활성 렌더링 블록 (skipped: false)</text>
+  <text x="54" y="204" font-family="sans-serif" font-size="12" fill="#1f2937">Style -&gt; Layout -&gt; Paint 정상 수행</text>
+
+  <rect x="40" y="250" width="284" height="66" rx="6" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="54" y="274" font-family="sans-serif" font-size="12" font-weight="700" fill="#dc2626">화면 아래 미진입 블록 (skipped: true)</text>
+  <text x="54" y="296" font-family="sans-serif" font-size="12" fill="#dc2626">임시 높이: contain-intrinsic-size</text>
+
+  <rect x="364" y="52" width="252" height="124" rx="8" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="76" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563eb">relevant to the user 4조건</text>
+  <text x="380" y="100" font-family="sans-serif" font-size="12" fill="#1f2937">1. 뷰포트 교차 · UA 근접 마진</text>
+  <text x="380" y="120" font-family="sans-serif" font-size="12" fill="#1f2937">2. 하위 트리 포커스 존재</text>
+  <text x="380" y="140" font-family="sans-serif" font-size="12" fill="#1f2937">3. 텍스트 선택(selection) 포함</text>
+  <text x="380" y="160" font-family="sans-serif" font-size="12" fill="#1f2937">4. top layer 배치(dialog 등)</text>
+
+  <rect x="364" y="190" width="252" height="126" rx="8" fill="#1f2937" fill-opacity="0.04" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="380" y="214" font-family="sans-serif" font-size="13" font-weight="700" fill="#1f2937">skipped: true 상태 특징</text>
+  <text x="380" y="238" font-family="sans-serif" font-size="12" fill="#16a34a">유지: DOM · 접근성 트리 · Ctrl+F</text>
+  <text x="380" y="258" font-family="sans-serif" font-size="12" fill="#dc2626">생략: Style · Layout · Paint</text>
+  <text x="380" y="278" font-family="sans-serif" font-size="12" fill="#2563eb">격리: layout · style · paint · size</text>
+  <text x="380" y="298" font-family="sans-serif" font-size="12" fill="#1f2937">전환 시 autostatechange 발생</text>
+</svg>
