@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" width="640" height="278">
+  <rect x="0" y="0" width="640" height="278" fill="#ffffff"/>
+  <text x="20" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">응답 경로별 transferSize · deliveryType · TAO 마스킹 비교</text>
+
+  <rect x="20" y="42" width="600" height="26" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/>
+  <text x="32" y="59" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">응답 유형</text>
+  <text x="208" y="59" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">transferSize</text>
+  <text x="368" y="59" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">판별 근거 및 주의점</text>
+
+  <rect x="20" y="74" width="600" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="32" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">일반 네트워크 전송</text>
+  <text x="208" y="100" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">encodedBodySize + 300</text>
+  <text x="368" y="93" font-family="sans-serif" font-size="12" fill="#1f2937">헤더 상수 300옥텟 고정 가산</text>
+  <text x="368" y="110" font-family="sans-serif" font-size="12" fill="#1f2937">deliveryType: "" (일반 네트워크)</text>
+
+  <rect x="20" y="124" width="600" height="44" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="32" y="150" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">서버 재검증 (304)</text>
+  <text x="208" y="150" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">300</text>
+  <text x="368" y="143" font-family="sans-serif" font-size="12" fill="#1f2937">본문 전송 없이 헤더 상수만 반영</text>
+  <text x="368" y="160" font-family="sans-serif" font-size="12" fill="#1f2937">304 Not Modified 응답</text>
+
+  <rect x="20" y="174" width="600" height="44" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+  <text x="32" y="200" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">로컬 캐시 히트</text>
+  <text x="208" y="200" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">0</text>
+  <text x="368" y="193" font-family="sans-serif" font-size="12" fill="#1f2937">네트워크 요청 없이 로컬 반환</text>
+  <text x="368" y="210" font-family="sans-serif" font-size="12" fill="#1f2937">deliveryType: "cache"</text>
+
+  <rect x="20" y="224" width="600" height="44" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="32" y="250" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">크로스 오리진 (TAO 없음)</text>
+  <text x="208" y="250" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">0 (마스킹)</text>
+  <text x="368" y="243" font-family="sans-serif" font-size="12" fill="#1f2937">세부 타이밍 0 · nextHopProtocol ""</text>
+  <text x="368" y="260" font-family="sans-serif" font-size="12" fill="#dc2626">transferSize === 0만으로 캐시 오판 금지</text>
+</svg>
