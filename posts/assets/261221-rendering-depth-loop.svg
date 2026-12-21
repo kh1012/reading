@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" width="640" height="370">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="640" height="370" fill="#ffffff"/>
+
+  <text x="16" y="24" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">Update the rendering (1프레임 실행 순서)</text>
+
+  <rect x="16" y="38" width="76" height="44" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="54" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">rAF</text>
+
+  <line x1="92" y1="60" x2="108" y2="60" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <rect x="108" y="38" width="116" height="44" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="166" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">Style &amp; Layout</text>
+
+  <line x1="224" y1="60" x2="240" y2="60" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <rect x="240" y="38" width="136" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="308" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">ResizeObserver</text>
+
+  <line x1="376" y1="60" x2="392" y2="60" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <rect x="392" y="38" width="120" height="44" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="452" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">IntersectionObs</text>
+
+  <line x1="512" y1="60" x2="528" y2="60" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+  <rect x="528" y="38" width="96" height="44" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="576" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Paint · Comp</text>
+
+  <line x1="308" y1="82" x2="308" y2="106" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
+
+  <rect x="16" y="106" width="608" height="250" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="30" y="128" font-family="sans-serif" font-size="13" font-weight="bold" fill="#2563eb">ResizeObserver 내부 깊이 루프 (시작: depth = 0)</text>
+
+  <rect x="30" y="158" width="186" height="76" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="123" y="180" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">1. 활성 대상 수집</text>
+  <text x="123" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">lastReportedSizes 비교</text>
+  <text x="123" y="218" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">targetDepth 계산</text>
+
+  <line x1="216" y1="196" x2="282" y2="196" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <text x="249" y="188" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">&gt; depth</text>
+
+  <rect x="284" y="154" width="324" height="84" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="446" y="176" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#16a34a">2. activeTargets 브로드캐스트</text>
+  <text x="446" y="198" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">콜백 동기 실행 · depth = shallowest 갱신</text>
+  <text x="446" y="218" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Style &amp; Layout 재실행 후 Step 1 반복</text>
+
+  <path d="M 446 154 L 446 142 L 123 142 L 123 156" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
+
+  <path d="M 123 234 L 123 302 L 282 302" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="202" y="294" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">&lt;= depth</text>
+
+  <rect x="284" y="260" width="324" height="82" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="446" y="282" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#dc2626">skippedTargets 보류 (종료 시 잔존)</text>
+  <text x="446" y="304" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">현재 프레임 루프 중단 · 다음 프레임으로 이월</text>
+  <text x="446" y="324" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">window error 이벤트 발행 (undelivered)</text>
+</svg>
