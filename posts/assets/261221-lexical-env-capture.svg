@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#1f2937">렉시컬 환경 레코드와 클로저 캡처에 따른 소유권 판별</text>
+
+  <!-- Outer Environment Record -->
+  <rect x="140" y="46" width="360" height="78" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="68" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#2563eb">외부 Environment Record (공유 스코프)</text>
+  <text x="320" y="90" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">latestSeq = 2   |   loading = true</text>
+  <text x="320" y="110" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">data = "second-raw-parsed"   |   error = null</text>
+
+  <!-- OuterEnv arrows -->
+  <line x1="162" y1="170" x2="238" y2="128" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="242,126 232,126 237,134" fill="#1f2937"/>
+  <text x="150" y="148" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">[[OuterEnv]]</text>
+
+  <line x1="478" y1="170" x2="402" y2="128" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="398,126 408,126 403,134" fill="#1f2937"/>
+  <text x="490" y="148" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">[[OuterEnv]]</text>
+
+  <!-- Call 1 Environment Record -->
+  <rect x="24" y="170" width="276" height="110" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="162" y="194" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#dc2626">호출 1 Environment Record (늦게 완료)</text>
+  <text x="162" y="218" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">지역 바인딩: const seq = 1</text>
+  <text x="162" y="240" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">재개 비교: seq(1) !== latestSeq(2)</text>
+  <text x="162" y="264" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#dc2626">불일치 → return (상태 변경 차단)</text>
+
+  <!-- Call 2 Environment Record -->
+  <rect x="340" y="170" width="276" height="110" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="478" y="194" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#16a34a">호출 2 Environment Record (최신 요청)</text>
+  <text x="478" y="218" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">지역 바인딩: const seq = 2</text>
+  <text x="478" y="240" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">재개 비교: seq(2) === latestSeq(2)</text>
+  <text x="478" y="264" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">일치 → 상태 반영 및 loading 해제</text>
+</svg>
