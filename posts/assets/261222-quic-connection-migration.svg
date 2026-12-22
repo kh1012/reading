@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" width="640" height="272" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="272" fill="#ffffff" />
+  <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">네트워크 전환 시 세션 유지: TCP 4-tuple vs QUIC Connection ID</text>
+
+  <rect x="16" y="44" width="608" height="98" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5" />
+  <text x="30" y="64" font-size="12" font-weight="bold" fill="#dc2626">TCP (IP·포트 4-tuple 종속)</text>
+
+  <rect x="28" y="76" width="150" height="52" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.2" />
+  <text x="103" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">Wi-Fi 연결</text>
+  <text x="103" y="116" text-anchor="middle" font-size="12" fill="#1f2937">IP-A:51200 -&gt; 443</text>
+
+  <line x1="178" y1="102" x2="244" y2="102" stroke="#1f2937" stroke-width="1.5" />
+  <polygon points="247,102 240,98 240,106" fill="#1f2937" />
+  <text x="212" y="94" text-anchor="middle" font-size="12" fill="#1f2937">IP 변경</text>
+
+  <rect x="248" y="76" width="166" height="52" rx="6" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="1.2" />
+  <text x="331" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">셀룰러 전환 (4-tuple 불일치)</text>
+  <text x="331" y="116" text-anchor="middle" font-size="12" fill="#1f2937">IP-B:60410 -&gt; 443</text>
+
+  <line x1="414" y1="102" x2="452" y2="102" stroke="#dc2626" stroke-width="1.5" />
+  <polygon points="455,102 448,98 448,106" fill="#dc2626" />
+
+  <rect x="456" y="76" width="156" height="52" rx="6" fill="#dc2626" fill-opacity="0.14" stroke="#dc2626" stroke-width="1.2" />
+  <text x="534" y="97" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">세션 단절</text>
+  <text x="534" y="116" text-anchor="middle" font-size="12" fill="#1f2937">2-RTT 재연결 필요</text>
+
+  <rect x="16" y="156" width="608" height="102" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+  <text x="30" y="176" font-size="12" font-weight="bold" fill="#16a34a">QUIC (Connection ID 기반 Connection Migration)</text>
+
+  <rect x="28" y="188" width="150" height="56" rx="6" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.2" />
+  <text x="103" y="209" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">Wi-Fi (IP-A:51200)</text>
+  <text x="103" y="229" text-anchor="middle" font-size="12" fill="#2563eb">CID: 0x8f3a...</text>
+
+  <line x1="178" y1="216" x2="244" y2="216" stroke="#16a34a" stroke-width="1.5" />
+  <polygon points="247,216 240,212 240,220" fill="#16a34a" />
+  <text x="212" y="208" text-anchor="middle" font-size="12" fill="#16a34a">CID 유지</text>
+
+  <rect x="248" y="188" width="166" height="56" rx="6" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="1.2" />
+  <text x="331" y="206" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">셀룰러 (IP-B:60410)</text>
+  <text x="331" y="222" text-anchor="middle" font-size="12" fill="#16a34a">PATH_CHALLENGE</text>
+  <text x="331" y="238" text-anchor="middle" font-size="12" fill="#16a34a">PATH_RESPONSE 검증</text>
+
+  <line x1="414" y1="216" x2="452" y2="216" stroke="#16a34a" stroke-width="1.5" />
+  <polygon points="455,216 448,212 448,220" fill="#16a34a" />
+
+  <rect x="456" y="188" width="156" height="56" rx="6" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-width="1.2" />
+  <text x="534" y="209" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a34a">기존 세션 유지</text>
+  <text x="534" y="229" text-anchor="middle" font-size="12" fill="#1f2937">진행 중 스트림 지속</text>
+</svg>
