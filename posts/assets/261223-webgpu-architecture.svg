@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344" width="640" height="344">
+  <rect x="0" y="0" width="640" height="344" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">WebGPU 실행 계층과 CPU-GPU 메모리 분리 구조</text>
+
+  <rect x="20" y="42" width="600" height="72" rx="6" fill="#1f2937" fill-opacity="0.04" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="32" y="61" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1f2937">CPU 힙 (메인 스레드 / Web Worker)</text>
+
+  <rect x="32" y="70" width="156" height="34" rx="4" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="110" y="91" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">CommandEncoder</text>
+
+  <rect x="216" y="70" width="176" height="34" rx="4" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="304" y="91" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">입력 TypedArray</text>
+
+  <rect x="436" y="70" width="172" height="34" rx="4" fill="#16a34a" fill-opacity="0.08" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="522" y="91" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">getMappedRange() 읽기</text>
+
+  <line x1="110" y1="114" x2="110" y2="141" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="105,140 115,140 110,148" fill="#2563eb"/>
+  <text x="118" y="135" font-family="sans-serif" font-size="12" fill="#2563eb">queue.submit()</text>
+
+  <line x1="304" y1="114" x2="304" y2="141" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="299,140 309,140 304,148" fill="#2563eb"/>
+  <text x="312" y="135" font-family="sans-serif" font-size="12" fill="#2563eb">writeBuffer()</text>
+
+  <line x1="522" y1="121" x2="522" y2="148" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="517,122 527,122 522,114" fill="#16a34a"/>
+  <text x="530" y="135" font-family="sans-serif" font-size="12" fill="#16a34a">mapAsync()</text>
+
+  <rect x="20" y="148" width="600" height="66" rx="6" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="32" y="167" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">WebGPU API (GPUAdapter → GPUDevice · WGSL 검증)</text>
+
+  <rect x="32" y="176" width="156" height="28" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+  <text x="110" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Vulkan (Linux · Android)</text>
+
+  <rect x="216" y="176" width="176" height="28" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+  <text x="304" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Metal (macOS · iOS)</text>
+
+  <rect x="436" y="176" width="172" height="28" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1"/>
+  <text x="522" y="194" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Direct3D 12 (Windows)</text>
+
+  <line x1="110" y1="214" x2="110" y2="235" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="105,234 115,234 110,242" fill="#2563eb"/>
+
+  <line x1="304" y1="214" x2="304" y2="235" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="299,234 309,234 304,242" fill="#2563eb"/>
+
+  <line x1="522" y1="221" x2="522" y2="242" stroke="#16a34a" stroke-width="1.5"/>
+  <polygon points="517,222 527,222 522,214" fill="#16a34a"/>
+
+  <rect x="20" y="242" width="600" height="86" rx="6" fill="#dc2626" fill-opacity="0.04" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="32" y="261" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">GPU 전용 메모리 (VRAM) — CPU 직접 접근 불가</text>
+
+  <rect x="32" y="272" width="156" height="44" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="110" y="290" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#2563eb">Compute Pipeline</text>
+  <text x="110" y="307" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">WGSL 병렬 연산</text>
+
+  <line x1="194" y1="294" x2="210" y2="294" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="195,290 195,298 188,294" fill="#1f2937"/>
+  <polygon points="209,290 209,298 216,294" fill="#1f2937"/>
+
+  <rect x="216" y="272" width="176" height="44" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="304" y="290" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#dc2626">GPUBuffer (STORAGE)</text>
+  <text x="304" y="307" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">고속 읽기 · 쓰기</text>
+
+  <line x1="392" y1="294" x2="429" y2="294" stroke="#dc2626" stroke-width="1.5"/>
+  <polygon points="428,290 428,298 436,294" fill="#dc2626"/>
+  <text x="414" y="286" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">복사</text>
+
+  <rect x="436" y="272" width="172" height="44" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="522" y="290" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#16a34a">Staging Buffer</text>
+  <text x="522" y="307" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">COPY_DST | MAP_READ</text>
+</svg>
