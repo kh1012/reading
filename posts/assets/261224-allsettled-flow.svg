@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Promise.allSettled 3단계 구조도: 단락 방지와 상태 분리</text>
+
+  <rect x="24" y="44" width="592" height="78" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="85" y="76" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">1. 문제 상황</text>
+  <text x="85" y="96" text-anchor="middle" font-size="12" fill="#dc2626">단락 예외 전파</text>
+  <line x1="146" y1="54" x2="146" y2="112" stroke="#dc2626" stroke-width="1"/>
+  <text x="162" y="66" font-size="12" fill="#1f2937">Promise.all : 첫 reject 마이크로태스크에서 즉시 전체 거부</text>
+  <text x="162" y="86" font-size="12" fill="#1f2937">.map(.catch) : 프로미스 할당 2N개 · 성공 값과 에러 혼재</text>
+  <text x="162" y="106" font-size="12" font-weight="bold" fill="#dc2626">핵심 상태 : 미처리 rejection · 단락 종료 · 완료 순서 역전</text>
+
+  <line x1="320" y1="122" x2="320" y2="136" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,134 325,134 320,142" fill="#1f2937"/>
+
+  <rect x="24" y="142" width="592" height="82" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="85" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">2. 접근법</text>
+  <text x="85" y="196" text-anchor="middle" font-size="12" fill="#2563eb">슬롯 · 카운터</text>
+  <line x1="146" y1="152" x2="146" y2="214" stroke="#2563eb" stroke-width="1"/>
+  <text x="162" y="166" font-size="12" fill="#1f2937">values = [] (인덱스 고정 슬롯) · index = 0 (클로저 캡처)</text>
+  <text x="162" y="186" font-size="12" fill="#1f2937">remainingElementsCount = { Value: 1 } (기준값 1 포함)</text>
+  <text x="162" y="206" font-size="12" font-weight="bold" fill="#2563eb">alreadyCalled = { Value: false } (핸들러 쌍 공유 레코드)</text>
+
+  <line x1="320" y1="224" x2="320" y2="238" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,236 325,236 320,244" fill="#1f2937"/>
+
+  <rect x="24" y="244" width="592" height="78" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="85" y="276" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">3. 해결법</text>
+  <text x="85" y="296" text-anchor="middle" font-size="12" fill="#16a34a">디스크립터 수집</text>
+  <line x1="146" y1="254" x2="146" y2="312" stroke="#16a34a" stroke-width="1"/>
+  <text x="162" y="266" font-size="12" fill="#1f2937">성공 시 : values[i] = { status: "fulfilled", value }</text>
+  <text x="162" y="286" font-size="12" fill="#1f2937">실패 시 : values[i] = { status: "rejected", reason }</text>
+  <text x="162" y="306" font-size="12" font-weight="bold" fill="#16a34a">종료 조건 : remaining === 0 시점에 resolve(values) 1회 호출</text>
+</svg>
