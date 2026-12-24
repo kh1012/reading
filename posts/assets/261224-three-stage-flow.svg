@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="350" fill="#ffffff"/>
+  <text x="320" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">클로저와 시퀀스 카운터 3단 흐름</text>
+
+  <rect x="20" y="38" width="600" height="88" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="32" y="48" width="88" height="22" rx="4" fill="#dc2626"/>
+  <text x="76" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1. 문제 상황</text>
+  <text x="132" y="63" font-size="12" fill="#1f2937">공유 상태: targetState (보호 가드 없음, 완료 순서 = 반영 순서)</text>
+  <text x="34" y="91" font-size="12" fill="#1f2937">호출 #1</text>
+  <rect x="92" y="79" width="290" height="15" rx="3" fill="#dc2626"/>
+  <text x="390" y="91" font-size="12" fill="#dc2626">t=300ms 덮어씀 (구 데이터 오염)</text>
+  <text x="34" y="112" font-size="12" fill="#1f2937">호출 #2</text>
+  <rect x="92" y="100" width="110" height="15" rx="3" fill="#16a34a"/>
+  <text x="210" y="112" font-size="12" fill="#16a34a">t=100ms 반영 (최신)</text>
+
+  <line x1="320" y1="126" x2="320" y2="143" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,140 325,140 320,148" fill="#1f2937"/>
+
+  <rect x="20" y="148" width="600" height="90" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="32" y="158" width="80" height="22" rx="4" fill="#2563eb"/>
+  <text x="72" y="173" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. 접근법</text>
+  <text x="124" y="173" font-size="12" fill="#1f2937">외부 공유 렉시컬 환경: let latestSeq = 0 (단조 증가 기준선)</text>
+  <rect x="32" y="188" width="280" height="40" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="44" y="204" font-size="12" fill="#1f2937">호출 #1 클로저: const mySeq = ++latestSeq</text>
+  <text x="44" y="220" font-size="12" fill="#2563eb">고정값 mySeq = 1 (동기 발급)</text>
+  <rect x="328" y="188" width="280" height="40" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="340" y="204" font-size="12" fill="#1f2937">호출 #2 클로저: const mySeq = ++latestSeq</text>
+  <text x="340" y="220" font-size="12" fill="#2563eb">고정값 mySeq = 2 (await 이전 고정)</text>
+
+  <line x1="320" y1="238" x2="320" y2="255" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,252 325,252 320,260" fill="#1f2937"/>
+
+  <rect x="20" y="260" width="600" height="78" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="32" y="270" width="80" height="22" rx="4" fill="#16a34a"/>
+  <text x="72" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. 해결법</text>
+  <text x="124" y="285" font-size="12" fill="#1f2937">비교 시점: await 재개 · catch · finally 진입 직후 (mySeq === latestSeq)</text>
+  <text x="34" y="308" font-size="12" fill="#16a34a">호출 #2 완료 (t=100ms): 2 === 2 → true → 결과 반영 · 예외 처리 · 정리 수행</text>
+  <text x="34" y="327" font-size="12" fill="#dc2626">호출 #1 완료 (t=300ms): 1 === 2 → false → 즉시 return (모든 부작용 차단)</text>
+</svg>

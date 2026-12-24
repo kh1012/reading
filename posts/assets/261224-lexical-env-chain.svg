@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 278" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="278" fill="#ffffff"/>
+  <text x="320" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">호출별 클로저와 외부 [[OuterEnv]] 참조 구조</text>
+
+  <rect x="20" y="54" width="196" height="162" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="118" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">외부 렉시컬 환경</text>
+  <text x="118" y="93" text-anchor="middle" font-size="12" fill="#1f2937">Declarative Env Record</text>
+  <line x1="34" y1="104" x2="202" y2="104" stroke="#2563eb" stroke-width="1"/>
+  <rect x="34" y="118" width="168" height="36" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="118" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2937">let latestSeq = 2</text>
+  <text x="118" y="178" text-anchor="middle" font-size="12" fill="#1f2937">무거운 응답 페이로드는</text>
+  <text x="118" y="196" text-anchor="middle" font-size="12" fill="#1f2937">이 스코프에 두지 않음</text>
+
+  <rect x="328" y="40" width="292" height="88" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="342" y="61" font-size="12" font-weight="700" fill="#dc2626">호출 #1 실행 컨텍스트 (클로저)</text>
+  <text x="342" y="81" font-size="12" fill="#1f2937">const mySeq = 1 (고정 바인딩)</text>
+  <text x="342" y="100" font-size="12" fill="#1f2937">isLatest(): mySeq === latestSeq</text>
+  <text x="342" y="118" font-size="12" font-weight="700" fill="#dc2626">1 === 2 → false (반영 · 예외 · 정리 차단)</text>
+
+  <rect x="328" y="144" width="292" height="88" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="342" y="165" font-size="12" font-weight="700" fill="#16a34a">호출 #2 실행 컨텍스트 (클로저)</text>
+  <text x="342" y="185" font-size="12" fill="#1f2937">const mySeq = 2 (고정 바인딩)</text>
+  <text x="342" y="204" font-size="12" fill="#1f2937">isLatest(): mySeq === latestSeq</text>
+  <text x="342" y="222" font-size="12" font-weight="700" fill="#16a34a">2 === 2 → true (결과 반영 허용)</text>
+
+  <line x1="328" y1="86" x2="222" y2="128" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="224,122 227,132 216,130" fill="#2563eb"/>
+  <rect x="234" y="87" width="76" height="18" rx="3" fill="#ffffff"/>
+  <text x="272" y="100" text-anchor="middle" font-size="12" fill="#2563eb">[[OuterEnv]]</text>
+
+  <line x1="328" y1="186" x2="222" y2="144" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="227,140 224,150 216,142" fill="#2563eb"/>
+  <rect x="234" y="166" width="76" height="18" rx="3" fill="#ffffff"/>
+  <text x="272" y="179" text-anchor="middle" font-size="12" fill="#2563eb">[[OuterEnv]]</text>
+
+  <text x="320" y="260" text-anchor="middle" font-size="12" fill="#1f2937">=== 는 IsStrictlyEqual 로 원시값 동등성을 타입 변환 없이 판별</text>
+</svg>
