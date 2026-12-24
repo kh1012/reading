@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 380" width="620" height="380" font-family="sans-serif">
+  <rect x="0" y="0" width="620" height="380" fill="#ffffff"/>
+  <text x="310" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">동시성 제한 큐 3단 구조: 문제 상황 → 접근법 → 해결법</text>
+
+  <rect x="20" y="44" width="580" height="76" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="36" y="67" font-size="13" font-weight="bold" fill="#dc2626">1. 문제 상황 — 무제한 동시 발사</text>
+  <text x="36" y="88" font-size="12" fill="#1f2937">items.map(fn) → 동일 틱 내 M개 Promise 생성 → 429 · 연결 대기 · 힙 증가</text>
+  <text x="36" y="107" font-size="12" fill="#1f2937">상태: 제한 없음 (in-flight = M), fail-fast 이후에도 잔여 작업 계속 실행</text>
+
+  <line x1="310" y1="120" x2="310" y2="144" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="305,142 315,142 310,150" fill="#1f2937"/>
+  <text x="322" y="139" font-size="12" fill="#1f2937">실행 직전 제어 계층 삽입</text>
+
+  <rect x="20" y="150" width="580" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="36" y="173" font-size="13" font-weight="bold" fill="#2563eb">2. 접근법 — 클로저 기반 동시성 제한 큐</text>
+  <text x="36" y="194" font-size="12" fill="#1f2937">판별: active &lt; limit 이면 active++ 후 실행, 아니면 queue.push(job) 대기</text>
+  <text x="36" y="213" font-size="12" fill="#1f2937">상태: active(실행 수), limit(상한 N), queue(배열), head(읽기 커서)</text>
+  <text x="36" y="232" font-size="12" fill="#1f2937">캡슐화: 렉시컬 환경에 보관, 호출부에는 래퍼 Promise 즉시 반환</text>
+
+  <line x1="310" y1="242" x2="310" y2="266" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="305,264 315,264 310,272" fill="#1f2937"/>
+  <text x="322" y="261" font-size="12" fill="#1f2937">이행 · 거부 · 동기 throw</text>
+
+  <rect x="20" y="272" width="580" height="90" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="36" y="295" font-size="13" font-weight="bold" fill="#16a34a">3. 해결법 — finally 감소 및 재충전 루프</text>
+  <text x="36" y="316" font-size="12" fill="#1f2937">try { Promise.resolve(fn()).then(resolve, reject).finally(cleanup) }</text>
+  <text x="36" y="335" font-size="12" fill="#1f2937">정리: active-- 선행 후 drain() 실행, queue[head] = undefined 참조 해제</text>
+  <text x="36" y="354" font-size="12" fill="#1f2937">보장: 종료 경로와 무관하게 active 원복 · 결과와 예외 원형 전파</text>
+</svg>

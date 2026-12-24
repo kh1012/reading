@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 278" width="620" height="278" font-family="sans-serif">
+  <rect x="0" y="0" width="620" height="278" fill="#ffffff"/>
+  <text x="310" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">FIFO 큐 구현 비교: Array.prototype.shift() vs head 커서</text>
+
+  <rect x="20" y="42" width="580" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="36" y="64" font-size="13" font-weight="bold" fill="#dc2626">shift() 방식 — dequeue마다 O(n) 재인덱싱, 전체 드레인 O(n²)</text>
+
+  <rect x="36" y="76" width="76" height="30" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="4,2"/>
+  <text x="74" y="95" text-anchor="middle" font-size="12" fill="#dc2626">job0 제거</text>
+  <rect x="118" y="76" width="76" height="30" rx="4" fill="#ffffff" stroke="#1f2937"/>
+  <text x="156" y="95" text-anchor="middle" font-size="12" fill="#1f2937">job1 ←</text>
+  <rect x="200" y="76" width="76" height="30" rx="4" fill="#ffffff" stroke="#1f2937"/>
+  <text x="238" y="95" text-anchor="middle" font-size="12" fill="#1f2937">job2 ←</text>
+  <rect x="282" y="76" width="76" height="30" rx="4" fill="#ffffff" stroke="#1f2937"/>
+  <text x="320" y="95" text-anchor="middle" font-size="12" fill="#1f2937">job3 ←</text>
+  <rect x="364" y="76" width="76" height="30" rx="4" fill="#ffffff" stroke="#1f2937"/>
+  <text x="402" y="95" text-anchor="middle" font-size="12" fill="#1f2937">job4 ←</text>
+  <text x="454" y="95" font-size="12" font-weight="bold" fill="#dc2626">나머지 전부 이동</text>
+  <text x="36" y="124" font-size="12" fill="#1f2937">제거된 0번 칸을 채우기 위해 1..n-1 원소를 매번 왼쪽으로 한 칸씩 이동</text>
+
+  <rect x="20" y="150" width="580" height="114" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="36" y="172" font-size="13" font-weight="bold" fill="#16a34a">head 커서 + 참조 해제 방식 — 재인덱싱 회피 및 GC 허용</text>
+
+  <rect x="36" y="186" width="76" height="30" rx="4" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="74" y="205" text-anchor="middle" font-size="12" fill="#1f2937">undefined</text>
+  <rect x="118" y="186" width="76" height="30" rx="4" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="156" y="205" text-anchor="middle" font-size="12" fill="#1f2937">undefined</text>
+  <rect x="200" y="186" width="76" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="238" y="205" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">job2</text>
+  <rect x="282" y="186" width="76" height="30" rx="4" fill="#ffffff" stroke="#1f2937"/>
+  <text x="320" y="205" text-anchor="middle" font-size="12" fill="#1f2937">job3</text>
+  <rect x="364" y="186" width="76" height="30" rx="4" fill="#ffffff" stroke="#1f2937"/>
+  <text x="402" y="205" text-anchor="middle" font-size="12" fill="#1f2937">job4</text>
+  <text x="454" y="205" font-size="12" font-weight="bold" fill="#16a34a">O(1) 읽기 · 이동 없음</text>
+
+  <text x="115" y="234" text-anchor="middle" font-size="12" fill="#1f2937">참조 해제 (GC 대상)</text>
+  <line x1="238" y1="227" x2="238" y2="218" stroke="#2563eb" stroke-width="1.5"/>
+  <polygon points="234,221 242,221 238,216" fill="#2563eb"/>
+  <text x="238" y="240" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">head = 2</text>
+  <text x="36" y="256" font-size="12" fill="#1f2937">head * 2 &gt;= queue.length 시점에 queue.splice(0, head)로 앞부분 압축</text>
+</svg>
