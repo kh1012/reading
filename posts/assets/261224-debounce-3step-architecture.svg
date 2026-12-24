@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 336" width="640" height="336">
+  <rect x="0" y="0" width="640" height="336" fill="#ffffff"/>
+  <text x="320" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">디바운스 3단 구조: 문제 상황 → 접근법 → 해결법</text>
+
+  <rect x="24" y="44" width="592" height="74" rx="8" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="36" y="56" width="92" height="24" rx="4" fill="#dc2626"/>
+  <text x="82" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff">1. 문제 상황</text>
+  <text x="142" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">연속 이벤트 폭주 (input · keydown · pointermove)</text>
+  <text x="36" y="102" font-family="sans-serif" font-size="12" fill="#1f2937">원인: 매 호출마다 무거운 연산·요청 누적 → 50ms 초과 Long Task · 비동기 응답 역전</text>
+
+  <line x1="320" y1="118" x2="320" y2="136" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,132 325,132 320,140" fill="#1f2937"/>
+
+  <rect x="24" y="142" width="592" height="86" rx="8" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="36" y="154" width="92" height="24" rx="4" fill="#2563eb"/>
+  <text x="82" y="170" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff">2. 접근법</text>
+  <text x="142" y="170" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">클로저 상태([[Environment]]) + 브라우저 타이머 ID 맵 분리</text>
+  <rect x="36" y="186" width="280" height="32" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="48" y="206" font-family="sans-serif" font-size="12" fill="#1f2937">클로저 상태: timerId · lastArgs · lastThis</text>
+  <rect x="328" y="186" width="276" height="32" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+  <text x="340" y="206" font-family="sans-serif" font-size="12" fill="#1f2937">타이머 ID 맵: id → uniqueHandle 대조</text>
+
+  <line x1="320" y1="228" x2="320" y2="246" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,242 325,242 320,250" fill="#1f2937"/>
+
+  <rect x="24" y="252" width="592" height="72" rx="8" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="36" y="264" width="92" height="24" rx="4" fill="#16a34a"/>
+  <text x="82" y="280" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff">3. 해결법</text>
+  <text x="142" y="280" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">대기 창(wait) 내 재호출 시 clearTimeout → 새 setTimeout 등록</text>
+  <text x="36" y="308" font-family="sans-serif" font-size="12" fill="#1f2937">만료 직전 timerId·참조 선초기화 → func.apply(ctx, args) 호출 · cancel/flush로 정리</text>
+</svg>
