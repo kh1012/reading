@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" width="640" height="316">
+  <rect x="0" y="0" width="640" height="316" fill="#ffffff"/>
+  <rect x="24" y="16" width="592" height="76" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="24" y="16" width="6" height="76" rx="2" fill="#dc2626"/>
+  <text x="44" y="40" font-family="sans-serif" font-size="14" font-weight="700" fill="#dc2626">1. 문제 상황: 이벤트·입력 과다 호출</text>
+  <text x="44" y="61" font-family="sans-serif" font-size="12" fill="#1f2937">연속 호출(e1, e2, e3...)이 전역 map of active timers에 예약/실행 누적</text>
+  <text x="44" y="80" font-family="sans-serif" font-size="12" fill="#1f2937">상태: 무상태 또는 핸들 소실 (취소 불가 · 순서 역전 · INP 악화)</text>
+  <line x1="320" y1="92" x2="320" y2="114" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,110 325,110 320,118" fill="#1f2937"/>
+  <text x="334" y="109" font-family="sans-serif" font-size="12" fill="#1f2937">[[Environment]] 슬롯 유지</text>
+  <rect x="24" y="118" width="592" height="82" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="118" width="6" height="82" rx="2" fill="#2563eb"/>
+  <text x="44" y="142" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563eb">2. 접근법: Lexical Environment 단일 슬롯 + 타이머 갱신</text>
+  <text x="44" y="164" font-family="sans-serif" font-size="12" fill="#1f2937">상태 변수: timerId | lastArgs | lastThis (불투명 핸들로 유무 판별)</text>
+  <text x="44" y="185" font-family="sans-serif" font-size="12" fill="#1f2937">갱신 규칙: timerId !== undefined이면 clearTimeout → 덮어쓰기 → setTimeout</text>
+  <line x1="320" y1="200" x2="320" y2="222" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="315,218 325,218 320,226" fill="#1f2937"/>
+  <text x="334" y="217" font-family="sans-serif" font-size="12" fill="#1f2937">timer task source 콜백 실행</text>
+  <rect x="24" y="226" width="592" height="74" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="24" y="226" width="6" height="74" rx="2" fill="#16a34a"/>
+  <text x="44" y="250" font-family="sans-serif" font-size="14" font-weight="700" fill="#16a34a">3. 해결법: 단일 trailing 실행 + 실행 전 참조 해제</text>
+  <text x="44" y="271" font-family="sans-serif" font-size="12" fill="#1f2937">호출 직전 timerId = lastArgs = lastThis = undefined 초기화</text>
+  <text x="44" y="290" font-family="sans-serif" font-size="12" fill="#1f2937">fn.apply(thisArg, args) 1회 실행 (예외 시에도 잔류 참조 차단)</text>
+</svg>

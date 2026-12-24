@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250">
+  <rect x="0" y="0" width="640" height="250" fill="#ffffff"/>
+  <text x="24" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#1f2937">슬라이딩 대기 창과 타이머 교체 타임라인 (wait = 300ms 예시)</text>
+  <line x1="36" y1="70" x2="604" y2="70" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="600,65 600,75 610,70" fill="#1f2937"/>
+  <text x="614" y="74" font-family="sans-serif" font-size="12" fill="#1f2937">t</text>
+  <line x1="76" y1="70" x2="76" y2="112" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.35"/>
+  <line x1="176" y1="70" x2="176" y2="152" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.35"/>
+  <line x1="284" y1="70" x2="284" y2="192" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.35"/>
+  <line x1="534" y1="70" x2="534" y2="210" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.35"/>
+  <circle cx="76" cy="70" r="5" fill="#2563eb"/>
+  <text x="76" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">e1 (0ms)</text>
+  <circle cx="176" cy="70" r="5" fill="#2563eb"/>
+  <text x="176" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">e2 (120ms)</text>
+  <circle cx="284" cy="70" r="5" fill="#2563eb"/>
+  <text x="284" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">e3 (250ms)</text>
+  <circle cx="534" cy="70" r="6" fill="#16a34a"/>
+  <text x="534" y="54" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">만료 (550ms)</text>
+  <text x="76" y="102" font-family="sans-serif" font-size="12" fill="#dc2626">t1 등록 → 120ms에 clearTimeout(t1)</text>
+  <line x1="76" y1="112" x2="176" y2="112" stroke="#dc2626" stroke-width="4"/>
+  <line x1="176" y1="112" x2="326" y2="112" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="176" y1="106" x2="176" y2="118" stroke="#dc2626" stroke-width="2"/>
+  <text x="176" y="142" font-family="sans-serif" font-size="12" fill="#dc2626">t2 등록 → 250ms에 clearTimeout(t2)</text>
+  <line x1="176" y1="152" x2="284" y2="152" stroke="#dc2626" stroke-width="4"/>
+  <line x1="284" y1="152" x2="426" y2="152" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="284" y1="146" x2="284" y2="158" stroke="#dc2626" stroke-width="2"/>
+  <text x="284" y="182" font-family="sans-serif" font-size="12" fill="#16a34a">t3 등록 → 300ms 경과 (재호출 없음)</text>
+  <line x1="284" y1="192" x2="534" y2="192" stroke="#16a34a" stroke-width="4"/>
+  <line x1="534" y1="186" x2="534" y2="198" stroke="#16a34a" stroke-width="2"/>
+  <rect x="330" y="206" width="286" height="28" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="473" y="224" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">슬롯 undefined 해제 후 fn.apply(e3) 1회 실행</text>
+</svg>
