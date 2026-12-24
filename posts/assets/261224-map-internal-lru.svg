@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 274" width="640" height="274" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="274" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">OrderedHashMap 삽입 순서 기반 LRU 갱신과 참조 모델</text>
+
+  <rect x="20" y="42" width="600" height="122" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="36" y="64" font-size="12" font-weight="bold" fill="#2563eb">1. Map 내부 삽입 순서 dataTable (기존 키 set()만 호출 시 순서 불변)</text>
+
+  <rect x="36" y="78" width="128" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="100" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">key: "a" (축출 1순위)</text>
+  <text x="100" y="121" text-anchor="middle" font-size="12" fill="#1f2937">val: resA</text>
+
+  <line x1="166" y1="107" x2="174" y2="107" stroke="#1f2937" stroke-width="1.2"/>
+  <polygon points="174,103 179,107 174,111" fill="#1f2937"/>
+
+  <rect x="180" y="78" width="128" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="244" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">key: "b"</text>
+  <text x="244" y="121" text-anchor="middle" font-size="12" fill="#1f2937">val: resB</text>
+
+  <line x1="310" y1="107" x2="318" y2="107" stroke="#1f2937" stroke-width="1.2"/>
+  <polygon points="318,103 323,107 318,111" fill="#1f2937"/>
+
+  <rect x="324" y="78" width="128" height="58" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="388" y="101" text-anchor="middle" font-size="12" font-weight="bold" fill="#16a34a">key: "c" (최신)</text>
+  <text x="388" y="121" text-anchor="middle" font-size="12" fill="#1f2937">val: resC</text>
+
+  <rect x="468" y="78" width="136" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="536" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#2563eb">"a" 히트 시 갱신</text>
+  <text x="536" y="113" text-anchor="middle" font-size="12" fill="#1f2937">delete("a")</text>
+  <text x="536" y="129" text-anchor="middle" font-size="12" fill="#1f2937">set("a", resA)</text>
+
+  <text x="36" y="154" font-size="12" fill="#1f2937">축출 대상: cache.keys().next().value → "a"   |   "a" 갱신 후 순서: b → c → a</text>
+
+  <rect x="20" y="178" width="290" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="34" y="199" font-size="12" font-weight="bold" fill="#dc2626">2. Map (강참조 모델)</text>
+  <text x="34" y="221" font-size="12" fill="#1f2937">클로저 → Map → 모든 키·값 도달 가능</text>
+  <text x="34" y="242" font-size="12" fill="#1f2937">maxSize · clear() · fn = null 정리 필요</text>
+
+  <rect x="330" y="178" width="290" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="344" y="199" font-size="12" font-weight="bold" fill="#16a34a">3. WeakMap (ephemeron 모델)</text>
+  <text x="344" y="221" font-size="12" fill="#1f2937">키 약참조 → 키 생존 시만 값 강참조</text>
+  <text x="344" y="242" font-size="12" fill="#1f2937">순환 참조여도 외부 참조 소실 시 GC</text>
+</svg>

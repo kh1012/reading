@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="240" fill="#ffffff"/>
+  <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2937">Map 메모이제이션 3단 구조: 자료구조와 상태 변수 흐름</text>
+
+  <rect x="16" y="54" width="184" height="162" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="108" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">1. 문제 상황</text>
+  <line x1="30" y1="92" x2="186" y2="92" stroke="#dc2626" stroke-width="1" opacity="0.35"/>
+  <text x="108" y="114" text-anchor="middle" font-size="12" fill="#1f2937">상태·이벤트 반복 호출</text>
+  <text x="108" y="136" text-anchor="middle" font-size="12" fill="#1f2937">동일 키 파생 연산 누적</text>
+  <text x="108" y="158" text-anchor="middle" font-size="12" fill="#1f2937">{} 프로토타입 키 충돌</text>
+  <text x="108" y="180" text-anchor="middle" font-size="12" fill="#1f2937">undefined 미스 오판</text>
+  <text x="108" y="202" text-anchor="middle" font-size="12" fill="#1f2937">강참조 Map 무한 누적</text>
+
+  <line x1="202" y1="135" x2="220" y2="135" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="220,130 227,135 220,140" fill="#1f2937"/>
+
+  <rect x="228" y="54" width="184" height="162" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">2. 접근법</text>
+  <line x1="242" y1="92" x2="398" y2="92" stroke="#2563eb" stroke-width="1" opacity="0.35"/>
+  <text x="320" y="114" text-anchor="middle" font-size="12" fill="#1f2937">Lexical Env 내 Map 은닉</text>
+  <text x="320" y="136" text-anchor="middle" font-size="12" fill="#1f2937">-0 → +0 키 정규화</text>
+  <text x="320" y="158" text-anchor="middle" font-size="12" fill="#1f2937">SameValueZero 비교</text>
+  <text x="320" y="180" text-anchor="middle" font-size="12" fill="#1f2937">UNSET Symbol 표식</text>
+  <text x="320" y="202" text-anchor="middle" font-size="12" fill="#1f2937">maxSize / WeakMap 분기</text>
+
+  <line x1="414" y1="135" x2="432" y2="135" stroke="#1f2937" stroke-width="1.5"/>
+  <polygon points="432,130 439,135 432,140" fill="#1f2937"/>
+
+  <rect x="440" y="54" width="184" height="162" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="532" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">3. 해결법</text>
+  <line x1="454" y1="92" x2="610" y2="92" stroke="#16a34a" stroke-width="1" opacity="0.35"/>
+  <text x="532" y="114" text-anchor="middle" font-size="12" fill="#1f2937">단일 get() 판별</text>
+  <text x="532" y="136" text-anchor="middle" font-size="12" fill="#1f2937">히트: delete 후 set</text>
+  <text x="532" y="158" text-anchor="middle" font-size="12" fill="#1f2937">미스: compute(key)</text>
+  <text x="532" y="180" text-anchor="middle" font-size="12" fill="#1f2937">예외: 저장 차단·전파</text>
+  <text x="532" y="202" text-anchor="middle" font-size="12" fill="#1f2937">상한: 최오래된 키 삭제</text>
+</svg>
