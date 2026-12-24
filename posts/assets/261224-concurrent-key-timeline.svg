@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 278" width="620" height="278" font-family="sans-serif">
+  <rect x="0" y="0" width="620" height="278" fill="#ffffff"/>
+
+  <!-- Top panel: stale snapshot overwrite -->
+  <rect x="16" y="12" width="588" height="120" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="28" y="33" font-size="13" font-weight="700" fill="#dc2626">교차 키 오염 (전체 스냅샷 복원)</text>
+
+  <!-- Time ticks top -->
+  <text x="156" y="49" text-anchor="middle" font-size="12" fill="#1f2937">t0</text>
+  <text x="286" y="49" text-anchor="middle" font-size="12" fill="#1f2937">t1</text>
+  <text x="416" y="49" text-anchor="middle" font-size="12" fill="#1f2937">t2</text>
+  <text x="546" y="49" text-anchor="middle" font-size="12" fill="#1f2937">t3</text>
+  <line x1="156" y1="53" x2="156" y2="108" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+  <line x1="286" y1="53" x2="286" y2="108" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+  <line x1="416" y1="53" x2="416" y2="108" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+  <line x1="546" y1="53" x2="546" y2="108" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+
+  <text x="28" y="72" font-size="12" font-weight="700" fill="#1f2937">요청 A (k1)</text>
+  <rect x="156" y="57" width="390" height="22" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="220" y="72" font-size="12" fill="#1f2937">prevA 캡처</text>
+  <text x="462" y="72" font-size="12" font-weight="700" fill="#dc2626">실패 (복원)</text>
+
+  <text x="28" y="102" font-size="12" font-weight="700" fill="#1f2937">요청 B (k2)</text>
+  <rect x="286" y="87" width="130" height="22" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="351" y="102" text-anchor="middle" font-size="12" fill="#16a34a">k2=20 확정</text>
+
+  <circle cx="546" cy="68" r="5" fill="#dc2626"/>
+  <text x="28" y="123" font-size="12" fill="#dc2626">t3 결과: state = prevA 실행으로 이미 확정된 k2=20까지 과거 값으로 덮어씀</text>
+
+  <!-- Bottom panel: Map backup + token -->
+  <rect x="16" y="146" width="588" height="120" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="28" y="167" font-size="13" font-weight="700" fill="#2563eb">동일 키 중첩 (backups Map + token 검증)</text>
+
+  <!-- Time ticks bottom -->
+  <text x="156" y="183" text-anchor="middle" font-size="12" fill="#1f2937">t0</text>
+  <text x="286" y="183" text-anchor="middle" font-size="12" fill="#1f2937">t1</text>
+  <text x="416" y="183" text-anchor="middle" font-size="12" fill="#1f2937">t2</text>
+  <text x="546" y="183" text-anchor="middle" font-size="12" fill="#1f2937">t3</text>
+  <line x1="156" y1="187" x2="156" y2="242" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+  <line x1="286" y1="187" x2="286" y2="242" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+  <line x1="416" y1="187" x2="416" y2="242" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+  <line x1="546" y1="187" x2="546" y2="242" stroke="#1f2937" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+
+  <text x="28" y="206" font-size="12" font-weight="700" fill="#1f2937">A (k1, tA)</text>
+  <rect x="156" y="191" width="260" height="22" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="220" y="206" font-size="12" fill="#1f2937">v0 기록</text>
+  <text x="342" y="206" font-size="12" font-weight="700" fill="#16a34a">성공 (v1c)</text>
+
+  <text x="28" y="236" font-size="12" font-weight="700" fill="#1f2937">B (k1, tB)</text>
+  <rect x="286" y="221" width="260" height="22" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="351" y="236" text-anchor="middle" font-size="12" fill="#2563eb">v0 유지 · token=tB</text>
+  <text x="488" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">실패 (tB 일치)</text>
+
+  <circle cx="416" cy="202" r="5" fill="#16a34a"/>
+  <circle cx="546" cy="232" r="5" fill="#2563eb"/>
+  <text x="28" y="257" font-size="12" fill="#2563eb">t3 결과: t2에 교체된 확정 값 v1c로 k1 복구 후 backups.delete(k1) 완료</text>
+</svg>
