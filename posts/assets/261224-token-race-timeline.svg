@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="296" viewBox="0 0 640 296">
+  <rect x="0" y="0" width="640" height="296" fill="#ffffff"/>
+
+  <text x="20" y="26" font-family="sans-serif" font-size="13" font-weight="700" fill="#1f2937">시간축 (동기 구간 → 마이크로태스크 재개)</text>
+
+  <line x1="148" y1="42" x2="148" y2="270" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,4" opacity="0.35"/>
+  <line x1="296" y1="42" x2="296" y2="270" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,4" opacity="0.35"/>
+  <line x1="436" y1="42" x2="436" y2="270" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,4" opacity="0.35"/>
+  <line x1="510" y1="42" x2="510" y2="270" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,4" opacity="0.35"/>
+
+  <text x="148" y="40" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">t0</text>
+  <text x="296" y="40" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">t1</text>
+  <text x="436" y="40" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">t2</text>
+  <text x="510" y="40" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">t3</text>
+
+  <text x="20" y="84" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">요청 A (구세대)</text>
+  <rect x="148" y="64" width="84" height="32" rx="4" fill="#2563eb"/>
+  <text x="190" y="84" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">token1</text>
+  <rect x="232" y="64" width="204" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="334" y="84" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">await 네트워크 대기</text>
+  <rect x="436" y="64" width="180" height="32" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="526" y="84" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#dc2626">결과 · 예외 폐기</text>
+  <text x="526" y="114" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">activeToken !== token1</text>
+
+  <text x="20" y="158" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">수명 전환</text>
+  <rect x="296" y="138" width="124" height="32" rx="4" fill="#1f2937"/>
+  <text x="358" y="158" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">dispose()</text>
+  <text x="358" y="188" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">activeToken = null · disconnect()</text>
+
+  <text x="20" y="232" font-family="sans-serif" font-size="12" font-weight="700" fill="#1f2937">요청 B (새 문맥)</text>
+  <rect x="336" y="212" width="84" height="32" rx="4" fill="#2563eb"/>
+  <text x="378" y="232" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">token2</text>
+  <rect x="420" y="212" width="90" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="465" y="232" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2563eb">await</text>
+  <rect x="510" y="212" width="106" height="32" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="563" y="232" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#16a34a">상태 반영</text>
+  <text x="563" y="262" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#16a34a">activeToken === token2</text>
+</svg>

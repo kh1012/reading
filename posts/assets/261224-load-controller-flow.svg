@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+
+  <rect x="28" y="18" width="584" height="86" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="48" y="42" font-family="sans-serif" font-size="14" font-weight="700" fill="#dc2626">1. 문제 상황: 비보호 가시성 콜백</text>
+  <text x="48" y="66" font-family="sans-serif" font-size="12" fill="#1f2937">입력: entry.isIntersecting / intersectionRatio 반복 발생</text>
+  <text x="48" y="88" font-family="sans-serif" font-size="12" fill="#1f2937">상태: 무보호 cursor·offset, 중복 Promise, 미해제 observer</text>
+
+  <line x1="320" y1="104" x2="320" y2="132" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="334" y="122" font-family="sans-serif" font-size="12" fill="#1f2937">상태 보호 · 수명 경계 적용</text>
+
+  <rect x="28" y="136" width="584" height="98" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="48" y="160" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563eb">2. 접근법: Lexical Environment 가드 · 참조 토큰 · 수명 경계</text>
+  <text x="48" y="184" font-family="sans-serif" font-size="12" fill="#1f2937">상태: inFlight · cursor · hasNext · disposed · activeToken</text>
+  <text x="48" y="206" font-family="sans-serif" font-size="12" fill="#1f2937">규칙: 첫 await 이전 잠금 → === 토큰 검증 → finally 해제 · disconnect()</text>
+  <text x="48" y="224" font-family="sans-serif" font-size="12" fill="#1f2937">정규화: nextCursor null/undefined → undefined 변환 후 종료 판정</text>
+
+  <line x1="320" y1="234" x2="320" y2="262" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <text x="334" y="252" font-family="sans-serif" font-size="12" fill="#1f2937">원자적 상태 전이 보장</text>
+
+  <rect x="28" y="266" width="584" height="76" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="48" y="290" font-family="sans-serif" font-size="14" font-weight="700" fill="#16a34a">3. 해결법: 결정론적 연속 로딩 컨트롤러</text>
+  <text x="48" y="314" font-family="sans-serif" font-size="12" fill="#1f2937">유효 진입만 1회 요청 · 구세대/해제 이후 응답 폐기</text>
+  <text x="48" y="332" font-family="sans-serif" font-size="12" fill="#1f2937">완료/폐기 시 대상 목록([[ObservationTargets]])과 대기 큐 즉시 정리</text>
+</svg>
