@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" width="640" height="272">
+  <rect x="0" y="0" width="640" height="272" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">Chromium tight mode 구간 다운로드 순서 비교</text>
+
+  <text x="24" y="54" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">기본 휴리스틱 (fetchpriority 없음)</text>
+  <rect x="24" y="64" width="316" height="68" fill="#1f2937" fill-opacity="0.06" stroke="#1f2937" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="38" y="72" width="214" height="22" rx="4" fill="#2563eb"/>
+  <text x="145" y="87" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">CSS · 초기 JS · 폰트 (High)</text>
+  <rect x="38" y="102" width="302" height="22" rx="4" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="189" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">LCP 이미지 대기 (초기 Low)</text>
+  <rect x="340" y="102" width="196" height="22" rx="4" fill="#dc2626"/>
+  <text x="438" y="117" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">LCP 이미지 다운로드 시작</text>
+
+  <text x="24" y="160" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1f2937">fetchpriority="high" / "low" 적용</text>
+  <rect x="24" y="170" width="316" height="68" fill="#1f2937" fill-opacity="0.06" stroke="#1f2937" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="38" y="178" width="214" height="22" rx="4" fill="#2563eb"/>
+  <text x="145" y="193" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">CSS · 초기 JS · 폰트 (High)</text>
+  <rect x="52" y="208" width="224" height="22" rx="4" fill="#16a34a"/>
+  <text x="164" y="223" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">LCP 이미지 즉시 요청 (High)</text>
+  <rect x="340" y="208" width="176" height="22" rx="4" fill="#1f2937"/>
+  <text x="428" y="223" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">보조 이미지 (low)</text>
+
+  <line x1="24" y1="244" x2="616" y2="244" stroke="#1f2937" stroke-width="1.2"/>
+  <polygon points="610,240 618,244 610,248" fill="#1f2937"/>
+  <line x1="340" y1="64" x2="340" y2="244" stroke="#1f2937" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="24" y="261" font-family="sans-serif" font-size="12" fill="#1f2937">HTML 파싱 · preload scanner</text>
+  <text x="340" y="261" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">tight mode 해제</text>
+  <text x="616" y="261" text-anchor="end" font-family="sans-serif" font-size="12" fill="#1f2937">시간 흐름</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250">
+  <rect x="0" y="0" width="640" height="250" fill="#ffffff"/>
+  <text x="320" y="28" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1f2937">Fetch Priority 계층 파이프라인</text>
+
+  <rect x="16" y="48" width="140" height="148" rx="6" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="16" y="48" width="140" height="28" rx="6" fill="#2563eb"/>
+  <rect x="16" y="68" width="140" height="8" fill="#2563eb"/>
+  <text x="86" y="67" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1. 힌트 입력</text>
+  <text x="86" y="99" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">&lt;img fetchpriority&gt;</text>
+  <text x="86" y="123" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">&lt;link&gt; · &lt;script&gt;</text>
+  <text x="86" y="147" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">fetch({ priority })</text>
+  <text x="86" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Link 헤더 매개변수</text>
+
+  <rect x="172" y="48" width="140" height="148" rx="6" fill="#1f2937" fill-opacity="0.05" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="172" y="48" width="140" height="28" rx="6" fill="#1f2937"/>
+  <rect x="172" y="68" width="140" height="8" fill="#1f2937"/>
+  <text x="242" y="67" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2. 브라우저</text>
+  <text x="242" y="99" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">preload scanner</text>
+  <text x="242" y="123" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">internal priority</text>
+  <text x="242" y="147" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">기본 휴리스틱 조합</text>
+  <text x="242" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">tight mode 판정</text>
+
+  <rect x="328" y="48" width="140" height="148" rx="6" fill="#16a34a" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="328" y="48" width="140" height="28" rx="6" fill="#16a34a"/>
+  <rect x="328" y="68" width="140" height="8" fill="#16a34a"/>
+  <text x="398" y="67" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3. HTTP 매핑</text>
+  <text x="398" y="99" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">RFC 9218</text>
+  <text x="398" y="123" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">Priority 헤더</text>
+  <text x="398" y="147" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">u=0~7, i 플래그</text>
+  <text x="398" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">PRIORITY_UPDATE</text>
+
+  <rect x="484" y="48" width="140" height="148" rx="6" fill="#1f2937" fill-opacity="0.05" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="484" y="48" width="140" height="28" rx="6" fill="#1f2937"/>
+  <rect x="484" y="68" width="140" height="8" fill="#1f2937"/>
+  <text x="554" y="67" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">4. 서버 · CDN</text>
+  <text x="554" y="99" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">HTTP/2 · HTTP/3</text>
+  <text x="554" y="123" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">스트림 스케줄링</text>
+  <text x="554" y="147" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">동적 긴급도 갱신</text>
+  <text x="554" y="171" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">응답 인터리빙</text>
+
+  <line x1="156" y1="122" x2="167" y2="122" stroke="#1f2937" stroke-width="1.8"/>
+  <polygon points="165,117 172,122 165,127" fill="#1f2937"/>
+  <line x1="312" y1="122" x2="323" y2="122" stroke="#1f2937" stroke-width="1.8"/>
+  <polygon points="321,117 328,122 321,127" fill="#1f2937"/>
+  <line x1="468" y1="122" x2="479" y2="122" stroke="#1f2937" stroke-width="1.8"/>
+  <polygon points="477,117 484,122 477,127" fill="#1f2937"/>
+
+  <polyline points="242,196 242,220 554,220 554,202" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="549,204 554,196 559,204" fill="#dc2626"/>
+  <text x="398" y="238" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#dc2626">레이아웃 확정 후 PRIORITY_UPDATE 동적 갱신 전송</text>
+</svg>
