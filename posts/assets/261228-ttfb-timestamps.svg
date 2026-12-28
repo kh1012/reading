@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" width="640" height="245">
+  <rect x="0" y="0" width="640" height="245" fill="#ffffff"/>
+  <text x="20" y="28" font-family="sans-serif" font-size="14" font-weight="700" fill="#1f2937">Resource Timing API의 103 Early Hints 응답 시각 지표</text>
+
+  <line x1="40" y1="112" x2="598" y2="112" stroke="#1f2937" stroke-width="2"/>
+  <polygon points="604,112 595,107 595,117" fill="#1f2937"/>
+
+  <circle cx="65" cy="112" r="5" fill="#1f2937"/>
+  <text x="65" y="96" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1f2937">요청 전송</text>
+  <text x="65" y="135" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1f2937">requestStart</text>
+
+  <line x1="215" y1="74" x2="215" y2="112" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="215" cy="112" r="6" fill="#16a34a"/>
+  <text x="215" y="66" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#16a34a">103 임시 응답 첫 바이트</text>
+  <text x="215" y="135" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#16a34a">firstInterimResponseStart</text>
+  <text x="215" y="153" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#dc2626">(= responseStart)</text>
+
+  <line x1="425" y1="74" x2="425" y2="112" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="425" cy="112" r="6" fill="#2563eb"/>
+  <text x="425" y="66" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">200 OK 최종 헤더 도착</text>
+  <text x="425" y="135" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">finalResponseHeadersStart</text>
+
+  <circle cx="565" cy="112" r="5" fill="#1f2937"/>
+  <text x="565" y="96" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1f2937">본문 완료</text>
+  <text x="565" y="135" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1f2937">responseEnd</text>
+
+  <line x1="65" y1="176" x2="215" y2="176" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+  <line x1="65" y1="170" x2="65" y2="182" stroke="#dc2626" stroke-width="2"/>
+  <line x1="215" y1="170" x2="215" y2="182" stroke="#dc2626" stroke-width="2"/>
+  <text x="140" y="194" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#dc2626">기존 TTFB (왜곡 구간)</text>
+
+  <line x1="65" y1="210" x2="425" y2="210" stroke="#2563eb" stroke-width="2"/>
+  <line x1="65" y1="204" x2="65" y2="216" stroke="#2563eb" stroke-width="2"/>
+  <line x1="425" y1="204" x2="425" y2="216" stroke="#2563eb" stroke-width="2"/>
+  <text x="245" y="230" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#2563eb">실제 백엔드 TTFB (finalResponseHeadersStart 기준)</text>
+</svg>
