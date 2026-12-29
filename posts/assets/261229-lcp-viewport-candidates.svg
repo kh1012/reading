@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="340" fill="#ffffff"/>
+  <text x="320" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">뷰포트 내 LCP 후보 판정과 제외 조건</text>
+  <rect x="24" y="48" width="332" height="264" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="36" y="68" font-size="12" font-weight="700" fill="#1f2937">뷰포트 (100% 너비 · 높이)</text>
+  <rect x="32" y="76" width="316" height="228" rx="6" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="190" y="296" text-anchor="middle" font-size="12" fill="#dc2626">100% 덮는 배경 요소: 제외</text>
+  <rect x="44" y="88" width="292" height="106" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="234" y="96" width="94" height="22" rx="4" fill="#16a34a"/>
+  <text x="281" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">최종 LCP 후보</text>
+  <text x="190" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">&lt;img&gt; · &lt;video&gt; · background-image</text>
+  <text x="190" y="162" text-anchor="middle" font-size="12" fill="#1f2937">size = min(표시 크기, 원본 크기)</text>
+  <rect x="44" y="206" width="152" height="68" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="120" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">블록 레벨 텍스트</text>
+  <text x="120" y="256" text-anchor="middle" font-size="12" fill="#16a34a">(면적이 작아 밀림)</text>
+  <rect x="208" y="206" width="128" height="68" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="272" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">투명 · 저엔트로피</text>
+  <text x="272" y="256" text-anchor="middle" font-size="12" fill="#dc2626">(&lt; 0.05 BPP)</text>
+  <rect x="376" y="48" width="240" height="264" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="388" y="62" width="216" height="114" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="402" y="82" font-size="13" font-weight="700" fill="#16a34a">포함 대상</text>
+  <text x="402" y="104" font-size="12" fill="#1f2937">&lt;img&gt; (&lt;picture&gt; 포함)</text>
+  <text x="402" y="124" font-size="12" fill="#1f2937">&lt;svg&gt; 내부 &lt;image&gt;</text>
+  <text x="402" y="144" font-size="12" fill="#1f2937">&lt;video&gt; 포스터 · 첫 프레임</text>
+  <text x="402" y="164" font-size="12" fill="#1f2937">CSS url() · 블록 텍스트 노드</text>
+  <rect x="388" y="188" width="216" height="112" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="402" y="208" font-size="13" font-weight="700" fill="#dc2626">제외 대상</text>
+  <text x="402" y="230" font-size="12" fill="#1f2937">opacity:0 · hidden · none</text>
+  <text x="402" y="250" font-size="12" fill="#1f2937">0.05 BPP 미만 (Chrome 112+)</text>
+  <text x="402" y="270" font-size="12" fill="#1f2937">단독 &lt;svg&gt; 벡터 도형 · 경로</text>
+  <text x="402" y="290" font-size="12" fill="#1f2937">교차 출처 iframe 내부</text>
+</svg>

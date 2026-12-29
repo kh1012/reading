@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="270" fill="#ffffff"/>
+  <text x="320" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">LCP 4개 하위 구간과 주요 타임스탬프</text>
+  <text x="95" y="90" text-anchor="middle" font-size="12" fill="#1f2937">서버 첫 바이트</text>
+  <text x="217" y="72" text-anchor="middle" font-size="12" fill="#2563eb">요청 시작 지연</text>
+  <text x="217" y="90" text-anchor="middle" font-size="12" fill="#2563eb">(텍스트는 0)</text>
+  <text x="355" y="90" text-anchor="middle" font-size="12" fill="#16a34a">다운로드 소요</text>
+  <text x="492" y="90" text-anchor="middle" font-size="12" fill="#dc2626">페인트 대기 지연</text>
+  <rect x="40" y="102" width="110" height="34" fill="#1f2937"/>
+  <text x="95" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">TTFB</text>
+  <rect x="150" y="102" width="135" height="34" fill="#2563eb"/>
+  <text x="217" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Load delay</text>
+  <rect x="285" y="102" width="140" height="34" fill="#16a34a"/>
+  <text x="355" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Load duration</text>
+  <rect x="425" y="102" width="135" height="34" fill="#dc2626"/>
+  <text x="492" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Render delay</text>
+  <line x1="36" y1="156" x2="602" y2="156" stroke="#1f2937" stroke-width="2"/>
+  <polygon points="600,151 612,156 600,161" fill="#1f2937"/>
+  <line x1="40" y1="136" x2="40" y2="166" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="150" y1="136" x2="150" y2="166" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="285" y1="136" x2="285" y2="166" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="425" y1="136" x2="425" y2="166" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="560" y1="136" x2="560" y2="166" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="40" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">0</text>
+  <text x="40" y="200" text-anchor="start" font-size="12" fill="#1f2937">탐색 시작</text>
+  <text x="150" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">responseStart</text>
+  <text x="285" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">fetchStart</text>
+  <text x="425" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">loadTime</text>
+  <text x="560" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">renderTime</text>
+  <text x="560" y="200" text-anchor="middle" font-size="12" fill="#dc2626">(= startTime)</text>
+  <rect x="24" y="218" width="592" height="36" rx="6" fill="#f3f4f6" stroke="#1f2937" stroke-width="1"/>
+  <text x="320" y="240" text-anchor="middle" font-size="12" fill="#1f2937">프리렌더: renderTime - activationStart · Mixin: paintTime / presentationTime (null 가능)</text>
+</svg>
