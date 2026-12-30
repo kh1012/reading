@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 284" width="640" height="284" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="284" fill="#ffffff"/>
+  <text x="320" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Trusted Types API 주요 변화 (2020.05 - 2026.10)</text>
+  <text x="320" y="44" text-anchor="middle" font-size="12" fill="#4b5563">브라우저 Baseline 달성, 동반 API 배포, React 및 W3C 스펙 개정</text>
+
+  <line x1="32" y1="148" x2="604" y2="148" stroke="#1f2937" stroke-width="2"/>
+  <polygon points="604,143 614,148 604,153" fill="#1f2937"/>
+
+  <line x1="90" y1="118" x2="90" y2="142" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="90" cy="148" r="5" fill="#1f2937"/>
+  <rect x="18" y="60" width="144" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="90" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">2020.05</text>
+  <text x="90" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">Chrome/Edge 83</text>
+  <text x="90" y="110" text-anchor="middle" font-size="12" fill="#4b5563">최초 기본 지원</text>
+
+  <line x1="180" y1="154" x2="180" y2="178" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="180" cy="148" r="5" fill="#2563eb"/>
+  <rect x="106" y="178" width="148" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="180" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">2025.09</text>
+  <text x="180" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">Safari 26.0</text>
+  <text x="180" y="228" text-anchor="middle" font-size="12" fill="#4b5563">WPT 약 86.1%</text>
+
+  <line x1="275" y1="118" x2="275" y2="142" stroke="#16a34a" stroke-width="1.5"/>
+  <circle cx="275" cy="148" r="6" fill="#16a34a"/>
+  <rect x="203" y="60" width="144" height="58" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="275" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">2026.02</text>
+  <text x="275" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">Firefox 148</text>
+  <text x="275" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">Baseline 달성</text>
+
+  <line x1="370" y1="154" x2="370" y2="178" stroke="#dc2626" stroke-width="1.5"/>
+  <circle cx="370" cy="148" r="5" fill="#dc2626"/>
+  <rect x="296" y="178" width="148" height="58" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="370" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">2026.03</text>
+  <text x="370" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">Chrome/Edge 146</text>
+  <text x="370" y="228" text-anchor="middle" font-size="12" fill="#dc2626">setHTML() 배포</text>
+
+  <line x1="465" y1="118" x2="465" y2="142" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="465" cy="148" r="5" fill="#2563eb"/>
+  <rect x="393" y="60" width="144" height="58" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="465" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">2026.09</text>
+  <text x="465" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">React 19.3</text>
+  <text x="465" y="110" text-anchor="middle" font-size="12" fill="#4b5563">객체 그대로 전달</text>
+
+  <line x1="550" y1="154" x2="550" y2="178" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="550" cy="148" r="5" fill="#1f2937"/>
+  <rect x="476" y="178" width="148" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="550" y="195" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">2026.10</text>
+  <text x="550" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2937">W3C Working Draft</text>
+  <text x="550" y="228" text-anchor="middle" font-size="12" fill="#4b5563">스펙 개정본 공개</text>
+
+  <circle cx="36" cy="262" r="5" fill="#16a34a"/>
+  <text x="47" y="266" font-size="12" fill="#1f2937">Baseline Newly available</text>
+  <circle cx="218" cy="262" r="5" fill="#2563eb"/>
+  <text x="229" y="266" font-size="12" fill="#1f2937">생태계·지원 확대</text>
+  <circle cx="358" cy="262" r="5" fill="#dc2626"/>
+  <text x="369" y="266" font-size="12" fill="#1f2937">setHTML() Safari 미지원</text>
+  <circle cx="540" cy="262" r="5" fill="#1f2937"/>
+  <text x="551" y="266" font-size="12" fill="#1f2937">기준·스펙</text>
+</svg>
