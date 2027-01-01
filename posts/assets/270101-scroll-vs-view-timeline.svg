@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 384" width="620" height="384" font-family="sans-serif">
+  <rect x="0" y="0" width="620" height="384" fill="#ffffff"/>
+
+  <rect x="20" y="18" width="580" height="136" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/>
+  <text x="38" y="42" font-size="14" font-weight="bold" fill="#1f2937">ScrollTimeline · scroll()</text>
+  <text x="230" y="42" font-size="12" fill="#2563eb">컨테이너 절대 스크롤 진행률 (0% → 100%)</text>
+
+  <rect x="38" y="72" width="420" height="18" rx="9" fill="#e5e7eb"/>
+  <rect x="38" y="72" width="252" height="18" rx="9" fill="#2563eb"/>
+  <circle cx="290" cy="81" r="10" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+
+  <text x="38" y="114" font-size="12" fill="#1f2937">0% (시작)</text>
+  <text x="290" y="114" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">60% (현재 스크롤)</text>
+  <text x="458" y="114" font-size="12" fill="#1f2937" text-anchor="end">100% (끝)</text>
+
+  <rect x="478" y="56" width="106" height="80" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="492" y="76" font-size="12" font-weight="bold" fill="#2563eb">기준 선택</text>
+  <text x="492" y="96" font-size="12" fill="#1f2937">nearest</text>
+  <text x="492" y="114" font-size="12" fill="#1f2937">root · self</text>
+
+  <rect x="20" y="170" width="580" height="196" rx="8" fill="#f8fafc" stroke="#1f2937" stroke-width="1"/>
+  <text x="38" y="194" font-size="14" font-weight="bold" fill="#1f2937">ViewTimeline · view()</text>
+  <text x="210" y="194" font-size="12" fill="#16a34a">스크롤포트 기준 대상 요소의 가시성 단계 (animation-range)</text>
+
+  <line x1="130" y1="224" x2="130" y2="346" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="240" y1="224" x2="240" y2="346" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="460" y1="224" x2="460" y2="346" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="570" y1="224" x2="570" y2="346" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <text x="130" y="218" font-size="12" fill="#1f2937" text-anchor="middle">진입 시작</text>
+  <text x="240" y="218" font-size="12" fill="#1f2937" text-anchor="middle">완전 진입</text>
+  <text x="460" y="218" font-size="12" fill="#1f2937" text-anchor="middle">이탈 시작</text>
+  <text x="570" y="218" font-size="12" fill="#1f2937" text-anchor="middle">완전 이탈</text>
+
+  <text x="38" y="246" font-size="12" font-weight="bold" fill="#1f2937">cover</text>
+  <rect x="130" y="232" width="440" height="20" rx="4" fill="#1f2937"/>
+  <text x="350" y="246" font-size="12" fill="#ffffff" text-anchor="middle">진입 시작 → 완전 이탈 (0% ~ 100%)</text>
+
+  <text x="38" y="276" font-size="12" font-weight="bold" fill="#2563eb">entry</text>
+  <rect x="130" y="262" width="110" height="20" rx="4" fill="#2563eb"/>
+  <text x="252" y="276" font-size="12" fill="#1f2937">요소가 들어오는 중</text>
+
+  <text x="38" y="306" font-size="12" font-weight="bold" fill="#16a34a">contain</text>
+  <rect x="240" y="292" width="220" height="20" rx="4" fill="#16a34a"/>
+  <text x="350" y="306" font-size="12" fill="#ffffff" text-anchor="middle">완전 포함 구간</text>
+
+  <text x="38" y="336" font-size="12" font-weight="bold" fill="#dc2626">exit</text>
+  <rect x="460" y="322" width="110" height="20" rx="4" fill="#dc2626"/>
+  <text x="448" y="336" font-size="12" fill="#1f2937" text-anchor="end">요소가 나가는 중</text>
+</svg>
