@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 376" width="640" height="376" font-family="sans-serif">
+  <rect x="0" y="0" width="640" height="376" fill="#ffffff"/>
+  <text x="24" y="28" font-size="14" font-weight="bold" fill="#1f2937">INP 필드 분포(2025 Web Almanac)와 실증 사례 전후 수치</text>
+
+  <text x="24" y="56" font-size="12" font-weight="bold" fill="#1f2937">1) 데스크톱 vs 모바일 INP 비율 (CrUX p75)</text>
+  <rect x="24" y="66" width="12" height="12" fill="#16a34a" rx="2"/>
+  <text x="42" y="76" font-size="12" fill="#1f2937">양호 (200ms 이하)</text>
+  <rect x="176" y="66" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="194" y="76" font-size="12" fill="#1f2937">개선 필요 (200~500ms)</text>
+  <rect x="358" y="66" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="376" y="76" font-size="12" fill="#1f2937">나쁨 (500ms 초과)</text>
+
+  <text x="24" y="109" font-size="12" fill="#1f2937">데스크톱</text>
+  <rect x="108" y="92" width="388" height="24" fill="#16a34a"/>
+  <text x="302" y="109" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">97%</text>
+  <rect x="496" y="92" width="8" height="24" fill="#2563eb"/>
+  <rect x="504" y="92" width="4" height="24" fill="#dc2626"/>
+  <text x="516" y="109" font-size="12" fill="#1f2937">2% / 1% 미만</text>
+
+  <text x="24" y="145" font-size="12" fill="#1f2937">모바일</text>
+  <rect x="108" y="128" width="305" height="24" fill="#16a34a"/>
+  <text x="260" y="145" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">77%</text>
+  <rect x="413" y="128" width="83" height="24" fill="#2563eb"/>
+  <text x="454" y="145" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">21%</text>
+  <rect x="496" y="128" width="12" height="24" fill="#dc2626"/>
+  <text x="516" y="145" font-size="12" fill="#1f2937">나쁨 3%</text>
+
+  <line x1="24" y1="170" x2="616" y2="170" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="24" y="194" font-size="12" font-weight="bold" fill="#1f2937">2) 실증 사례 전후 지연 시간 비교 (ms, 낮을수록 빠름)</text>
+  <rect x="24" y="204" width="12" height="12" fill="#dc2626" rx="2"/>
+  <text x="42" y="214" font-size="12" fill="#1f2937">개선 전</text>
+  <rect x="112" y="204" width="12" height="12" fill="#2563eb" rx="2"/>
+  <text x="130" y="214" font-size="12" fill="#1f2937">개선 후</text>
+
+  <line x1="196" y1="224" x2="196" y2="352" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="286" y1="224" x2="286" y2="352" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="376" y1="224" x2="376" y2="352" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="466" y1="224" x2="466" y2="352" stroke="#e5e7eb" stroke-width="1"/>
+
+  <text x="24" y="244" font-size="12" fill="#1f2937">Poptin 최장 태스크 [10]</text>
+  <rect x="196" y="228" width="270" height="10" fill="#dc2626" rx="2"/>
+  <rect x="196" y="240" width="23" height="10" fill="#2563eb" rx="2"/>
+  <text x="476" y="244" font-size="12" fill="#1f2937">~900 → ~75ms (-91%)</text>
+
+  <text x="24" y="276" font-size="12" fill="#1f2937">Poptin p75 INP [10]</text>
+  <rect x="196" y="260" width="84" height="10" fill="#dc2626" rx="2"/>
+  <rect x="196" y="272" width="36" height="10" fill="#2563eb" rx="2"/>
+  <text x="476" y="276" font-size="12" fill="#1f2937">280 → 120ms (-57%)</text>
+
+  <text x="24" y="308" font-size="12" fill="#1f2937">CPU 바운드 리스트 [11]</text>
+  <rect x="196" y="292" width="235" height="10" fill="#dc2626" rx="2"/>
+  <rect x="196" y="304" width="7" height="10" fill="#2563eb" rx="2"/>
+  <text x="476" y="308" font-size="12" fill="#1f2937">784 → 24ms</text>
+
+  <text x="24" y="340" font-size="12" fill="#1f2937">대량 DOM 변경 [11]</text>
+  <rect x="196" y="324" width="156" height="10" fill="#dc2626" rx="2"/>
+  <rect x="196" y="336" width="122" height="10" fill="#2563eb" rx="2"/>
+  <text x="476" y="340" font-size="12" fill="#1f2937">520 → 408ms</text>
+
+  <text x="196" y="366" font-size="12" fill="#1f2937" text-anchor="middle">0</text>
+  <text x="286" y="366" font-size="12" fill="#1f2937" text-anchor="middle">300</text>
+  <text x="376" y="366" font-size="12" fill="#1f2937" text-anchor="middle">600</text>
+  <text x="466" y="366" font-size="12" fill="#1f2937" text-anchor="middle">900ms</text>
+</svg>
